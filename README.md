@@ -45,9 +45,9 @@ python scripts/analyze_upper_bounds.py --plot
 
 ## Data and code availability
 
-This repository distributes the processed benchmark and Pareto-frontier tables alongside the post-extraction upper-bound fitting and verification script so that all reported upper-bound correlations and ratios against Robeson (2008), Swaidan et al. (2015), and Comesaña-Gándara et al. (2019) can be independently checked.
+This repository provides the processed upper-bound datasets, Pareto-frontier tables, and post-extraction upper-bound analysis script (`scripts/analyze_upper_bounds.py`) so that all reported upper-bound correlations and ratios against Robeson (2008), Swaidan et al. (2015), and Comesaña-Gándara et al. (2019) can be independently checked.
 
-The core GAA multi-agent platform source code and the complete multi-project extraction database are proprietary assets of the research group and are not publicly distributed here. Interactive access to the platform is provided at <https://gaa.zjumembrane.cn>, and the full curated dataset is available from the corresponding author upon reasonable request.
+An operational web interface of GAA is publicly available for testing at <https://gaa.zjumembrane.cn>, and the full curated database is available from the corresponding author upon reasonable request.
 
 ## License
 
