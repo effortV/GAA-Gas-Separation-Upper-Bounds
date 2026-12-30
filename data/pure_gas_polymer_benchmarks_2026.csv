@@ -1,0 +1,20 @@
+separation,benchmark_cohort,n_obs,n_frontier,fixed_alpha_at_1000,ratio_to_r08,ratio_to_post2008_polymer,free_slope_n,free_alpha_at_1000,anchor_specimen,anchor_year,anchor_doi
+CO2/CH4,Robeson (2008) published,,,26.0008,1,0.39963,0.379363,26.0008,Published correlation,2008,10.1016/j.memsci.2008.04.030
+CO2/CH4,GAA <=2008 pure-gas homogeneous polymers,488,11,,1.04706,0.418439,0.497484,27.2245,Free-slope 2008 validation frontier,2008,
+CO2/CH4,Comesaña-Gándara et al. (2019) published,,,65.0621,2.50231,1,0.416493,65.0621,Published correlation,2019,10.1039/c9ee01384a
+CO2/CH4,GAA 2026 pure-gas homogeneous polymers (all),1493,19,84.5994,3.25372,1.30029,0.423663,87.7008,"PMMA/5 %Matrimid (10 bar, 35 °C)",2024,10.1016/j.jcou.2024.103012
+CO2/CH4,GAA 2026 pure-gas neat single polymers,1401,19,80.357,3.09056,1.23508,0.373898,79.4947,"PIM-TMN-Trip (pure CO2, 500 kPa, aged 2 weeks in CO2)",2020,10.1016/j.memsci.2020.118694
+CO2/CH4,GAA 2026 pure-gas polymers incl. TR,1553,22,84.5994,3.25372,1.30029,0.408253,85.073,"PMMA/5 %Matrimid (10 bar, 35 °C)",2024,10.1016/j.jcou.2024.103012
+CO2/N2,Robeson (2008) published,,,35.8939,1,0.677141,0.34626,35.8939,Published correlation,2008,10.1016/j.memsci.2008.04.030
+CO2/N2,GAA <=2008 pure-gas homogeneous polymers,240,9,,1.0808,0.731852,0.361653,38.794,Free-slope 2008 validation frontier,2008,
+CO2/N2,Comesaña-Gándara et al. (2019) published,,,53.008,1.4768,1,0.293341,53.008,Published correlation,2019,10.1039/c9ee01384a
+CO2/N2,GAA 2026 pure-gas homogeneous polymers (all),897,19,60.592,1.68809,1.14307,0.37427,65.0483,PIM-1 (alcohol-treated),2012,10.1016/j.memsci.2012.09.035
+CO2/N2,GAA 2026 pure-gas neat single polymers,792,19,60.592,1.68809,1.14307,0.36364,63.3197,PIM-1 (alcohol-treated),2012,10.1016/j.memsci.2012.09.035
+CO2/N2,GAA 2026 pure-gas polymers incl. TR,930,19,60.592,1.68809,1.14307,0.37427,65.0483,PIM-1 (alcohol-treated),2012,10.1016/j.memsci.2012.09.035
+O2/N2,Robeson (2008) published,,,3.58959,1,0.651955,0.176491,3.58959,Published correlation,2008,10.1016/j.memsci.2008.04.030
+O2/N2,GAA <=2008 pure-gas homogeneous polymers,519,26,,1.0871,0.708742,0.180903,3.90225,Free-slope 2008 validation frontier,2008,
+O2/N2,Swaidan et al. (2015) published,,,5.50589,1.53385,1,0.175439,5.50589,Published correlation,2015,10.1021/acsmacrolett.5b00512
+O2/N2,GAA 2026 pure-gas homogeneous polymers (all),1281,18,9.83023,2.73854,1.7854,0.224654,9.18637,TTA-75 (-20 °C),2025,10.1002/anie.202420742
+O2/N2,GAA 2026 pure-gas homogeneous polymers (ambient 15-45 C),1219,17,7.54751,2.10261,1.37081,0.209266,7.3329,TTA-75—100 μm,2025,10.1002/anie.202420742
+O2/N2,GAA 2026 pure-gas neat single polymers,1251,18,9.83023,2.73854,1.7854,0.224654,9.18637,TTA-75 (-20 °C),2025,10.1002/anie.202420742
+O2/N2,GAA 2026 pure-gas polymers incl. TR,1322,18,9.83023,2.73854,1.7854,0.224654,9.18637,TTA-75 (-20 °C),2025,10.1002/anie.202420742

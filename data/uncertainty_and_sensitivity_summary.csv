@@ -1,0 +1,58 @@
+separation,analysis_group,metric,point_estimate,ci95_low,ci95_high,notes
+CO2/CH4,bootstrap_2026_all_materials,fixed_strict_max_q1.00_ratio_R08,10.5939,6.1697,10.5939,"B=2000 DOI-cluster bootstrap (N=6287, pubs=524)"
+CO2/CH4,bootstrap_2026_all_materials,full_corpus_q0.99_ratio_R08,3.1265,2.5096,3.499,Full-corpus fixed-slope quantile q0.99
+CO2/CH4,bootstrap_2026_all_materials,full_corpus_q0.95_ratio_R08,1.5871,1.3646,1.8877,Full-corpus fixed-slope quantile q0.95
+CO2/CH4,bootstrap_2026_all_materials,full_corpus_q0.90_ratio_R08,1.1758,1.0617,1.3033,Full-corpus fixed-slope quantile q0.90
+CO2/CH4,bootstrap_2026_all_materials,full_corpus_q0.85_ratio_R08,0.962,0.8655,1.0696,Full-corpus fixed-slope quantile q0.85
+CO2/CH4,bootstrap_2026_all_materials,pareto_frontier_q0.95_ratio_R08,9.1922,5.5515,9.7824,Pareto-frontier fixed-slope quantile q0.95
+CO2/CH4,bootstrap_2026_all_materials,pareto_frontier_q0.90_ratio_R08,6.4646,4.7856,8.8236,Pareto-frontier fixed-slope quantile q0.90
+CO2/CH4,bootstrap_2026_all_materials,pareto_frontier_q0.85_ratio_R08,5.8566,4.2189,7.2018,Pareto-frontier fixed-slope quantile q0.85
+CO2/CH4,bootstrap_2026_all_materials,free_slope_n,0.4563,0.3801,0.5808,Free-slope exponent n
+CO2/CH4,bootstrap_2026_all_materials,free_slope_alpha_at_1000,298.545,177.154,335.156,Free-slope selectivity at 1000 Barrer
+CO2/CH4,sample_size_equalized_era,era_1980-2000_max_ratio_R08,0.5422,0.5058,0.5422,Equalized m=34 pubs/era (avail=39)
+CO2/CH4,sample_size_equalized_era,era_2001-2010_max_ratio_R08,1.1264,1.1264,1.1264,Equalized m=34 pubs/era (avail=34)
+CO2/CH4,sample_size_equalized_era,era_2011-2018_max_ratio_R08,3.1875,1.3207,6.5306,Equalized m=34 pubs/era (avail=153)
+CO2/CH4,sample_size_equalized_era,era_2019-2026_max_ratio_R08,5.0206,2.3133,10.5939,Equalized m=34 pubs/era (avail=298)
+CO2/CH4,leave_one_publication_out,reduction_2026_pct,13.93,,,"Median across periods=19.0%; runner-up=6FDA-TFDB-7 (pyrolysis 800 °C, pure gas, 35 °C, 100 psi)"
+CO2/N2,bootstrap_2026_all_materials,fixed_strict_max_q1.00_ratio_R08,5.0248,4.3619,5.0248,"B=2000 DOI-cluster bootstrap (N=3570, pubs=347)"
+CO2/N2,bootstrap_2026_all_materials,full_corpus_q0.99_ratio_R08,4.1802,2.8289,4.5944,Full-corpus fixed-slope quantile q0.99
+CO2/N2,bootstrap_2026_all_materials,full_corpus_q0.95_ratio_R08,2.1819,1.7594,2.8347,Full-corpus fixed-slope quantile q0.95
+CO2/N2,bootstrap_2026_all_materials,full_corpus_q0.90_ratio_R08,1.6255,1.3723,1.9578,Full-corpus fixed-slope quantile q0.90
+CO2/N2,bootstrap_2026_all_materials,full_corpus_q0.85_ratio_R08,1.3317,1.1627,1.5447,Full-corpus fixed-slope quantile q0.85
+CO2/N2,bootstrap_2026_all_materials,pareto_frontier_q0.95_ratio_R08,4.8898,4.1283,4.921,Pareto-frontier fixed-slope quantile q0.95
+CO2/N2,bootstrap_2026_all_materials,pareto_frontier_q0.90_ratio_R08,4.7574,3.8664,4.8171,Pareto-frontier fixed-slope quantile q0.90
+CO2/N2,bootstrap_2026_all_materials,pareto_frontier_q0.85_ratio_R08,4.6279,3.6396,4.7175,Pareto-frontier fixed-slope quantile q0.85
+CO2/N2,bootstrap_2026_all_materials,free_slope_n,0.3242,0.2446,0.491,Free-slope exponent n
+CO2/N2,bootstrap_2026_all_materials,free_slope_alpha_at_1000,170.086,148.952,213.076,Free-slope selectivity at 1000 Barrer
+CO2/N2,sample_size_equalized_era,era_1980-2000_max_ratio_R08,1.1048,0.7042,1.1048,Equalized m=13 pubs/era (avail=16)
+CO2/N2,sample_size_equalized_era,era_2001-2010_max_ratio_R08,0.9293,0.9293,0.9293,Equalized m=13 pubs/era (avail=13)
+CO2/N2,sample_size_equalized_era,era_2011-2018_max_ratio_R08,1.8979,1.1625,3.4096,Equalized m=13 pubs/era (avail=116)
+CO2/N2,sample_size_equalized_era,era_2019-2026_max_ratio_R08,3.385,1.6893,5.0248,Equalized m=13 pubs/era (avail=202)
+CO2/N2,leave_one_publication_out,reduction_2026_pct,4.13,,,"Median across periods=18.1%; runner-up=10 wt% MIL-101/a_gZn-P-dmbIm (pure gas, 2 bar, 25 °C)"
+O2/N2,bootstrap_2026_all_materials,fixed_strict_max_q1.00_ratio_R08,3.4578,2.7385,3.4578,"B=2000 DOI-cluster bootstrap (N=2304, pubs=317)"
+O2/N2,bootstrap_2026_all_materials,full_corpus_q0.99_ratio_R08,2.1023,1.7927,2.3676,Full-corpus fixed-slope quantile q0.99
+O2/N2,bootstrap_2026_all_materials,full_corpus_q0.95_ratio_R08,1.4291,1.2355,1.58,Full-corpus fixed-slope quantile q0.95
+O2/N2,bootstrap_2026_all_materials,full_corpus_q0.90_ratio_R08,1.1188,0.9983,1.2742,Full-corpus fixed-slope quantile q0.90
+O2/N2,bootstrap_2026_all_materials,full_corpus_q0.85_ratio_R08,0.9541,0.8772,1.062,Full-corpus fixed-slope quantile q0.85
+O2/N2,bootstrap_2026_all_materials,pareto_frontier_q0.95_ratio_R08,3.2108,2.5655,3.299,Pareto-frontier fixed-slope quantile q0.95
+O2/N2,bootstrap_2026_all_materials,pareto_frontier_q0.90_ratio_R08,3.0785,2.3558,3.1402,Pareto-frontier fixed-slope quantile q0.90
+O2/N2,bootstrap_2026_all_materials,pareto_frontier_q0.85_ratio_R08,3.0284,2.2522,3.0818,Pareto-frontier fixed-slope quantile q0.85
+O2/N2,bootstrap_2026_all_materials,free_slope_n,0.221,0.1931,0.3279,Free-slope exponent n
+O2/N2,bootstrap_2026_all_materials,free_slope_alpha_at_1000,11.9559,8.6799,13.2559,Free-slope selectivity at 1000 Barrer
+O2/N2,sample_size_equalized_era,era_1980-2000_max_ratio_R08,1.6282,1.165,2.1423,Equalized m=44 pubs/era (avail=91)
+O2/N2,sample_size_equalized_era,era_2001-2010_max_ratio_R08,3.4578,3.4578,3.4578,Equalized m=44 pubs/era (avail=44)
+O2/N2,sample_size_equalized_era,era_2011-2018_max_ratio_R08,2.6182,1.8004,3.039,Equalized m=44 pubs/era (avail=93)
+O2/N2,sample_size_equalized_era,era_2019-2026_max_ratio_R08,2.933,2.2548,2.933,Equalized m=44 pubs/era (avail=89)
+O2/N2,leave_one_publication_out,reduction_2026_pct,12.11,,,Median across periods=26.9%; runner-up=5 wt % CHA/PTMSP (333 K)
+CO2/CH4,anchor_error_propagation,CAU-10pydc_joint_pm5pct_ratio_R08,10.5939,9.8702,11.3314,Joint +-5% precision range (MC 95% CI 9.49x-11.72x)
+CO2/N2,anchor_error_propagation,TFM-800_reported_1SD_ratio_R08,5.0248,4.0174,6.0862,"Reported P=14297+-1894, alpha=71.8+-11.5 (alpha-only 1SD 4.22x-5.83x; MC 95% CI 3.40x-6.68x)"
+O2/N2,anchor_error_propagation,PIZ2_reported_pm10pct_ratio_R08,3.4578,3.0547,3.8682,Reported +-10% permeability precision (P-only 3.39x-3.52x; indep MC 95% CI 2.53x-4.62x)
+O2/N2,sensitivity_O2N2_scenarios,scenario_2B_1_PRIMARY_PIZ2_2006,3.4578,,,"N=2304, front=15, anchor=PIZ2 (9.1 wt% ZSM-5) (2006), P=431, alpha=14.4, free_n=0.2210, free_a1000=11.96"
+O2/N2,sensitivity_O2N2_scenarios,scenario_2A_accept_Wu2016_CM6_650,5.3243,,,"N=2316, front=11, anchor=CM-6-650 (2016), P=190.9, alpha=25.6, free_n=0.2268, free_a1000=17.58"
+O2/N2,sensitivity_O2N2_scenarios,scenario_2B_2_include_Gao2024_CeO2,3.5306,,,"N=2310, front=17, anchor=CM/CeO2-0.2 % (30 °C, 0.02 MPa, pure gas) (2023), P=240.3, alpha=16.3, free_n=0.2206, free_a1000=11.96"
+O2/N2,sensitivity_O2N2_scenarios,scenario_2B_3_no_Liu2006_rescue,3.039,,,"N=2299, front=17, anchor=5 wt % CHA/PTMSP (333 K) (2016), P=4308, alpha=8.43, free_n=0.2260, free_a1000=11.73"
+O2/N2,sensitivity_O2N2_scenarios,scenario_2B_3_ambient_only,2.933,,,"N=2181, front=26, anchor=CMS-800 (mixed gas 50/50 O2/N2, 35 °C, 2 bar) (2025), P=70.8, alpha=16.8, free_n=0.2332, free_a1000=9.06"
+CO2/CH4,sensitivity_CO2CH4_scope,primary_alpha_le_500_equimolar,10.5939,,,"N=6287, front=20, anchor=CAU-10pydc (mixed gas, equimolar, 298 K) (2026), P=2847, alpha=185.2, free_n=0.4563, free_a1000=298.55"
+CO2/CH4,sensitivity_CO2CH4_scope,cau10pydc_90pct_CO2_fig3i_old_2800_200,11.3679,,,"N=6288, front=20, anchor=CAU-10pydc (mixed gas, 90% CO2, 298 K) (2026), P=2800, alpha=200, free_n=0.4539, free_a1000=319.17"
+CO2/CH4,sensitivity_CO2CH4_scope,uncapped_alpha_gt_500_pure_table_only,15.6581,,,"N=6295, front=20, anchor=CMS-1000 (aged 250 days) (2019), P=22, alpha=1732, free_n=0.6537, free_a1000=367.03"
+CO2/CH4,sensitivity_CO2CH4_scope,uncapped_alpha_gt_500_incl_ZhangKoros2017,35.1566,,,"N=6298, front=19, anchor=CMS-900 (pure gas, 35 °C, 100 psia) (2017), P=26, alpha=3650, free_n=0.7212, free_a1000=393.88"

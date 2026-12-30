@@ -1,0 +1,42 @@
+separation,status,category,count,share_of_extracted_pct
+CO2/CH4,retained,Retained eligible observations (final curated dataset),6287,41.30
+CO2/CH4,excluded,Missing permeability or selectivity,4401,28.91
+CO2/CH4,excluded,Missing selective-layer thickness or apparent-permeability proxy,2480,16.29
+CO2/CH4,excluded,Flagged performance consistency conflict or review required,1329,8.73
+CO2/CH4,excluded,Duplicate publication or record deduplication,257,1.69
+CO2/CH4,excluded,Flagged condition or metadata conflict,169,1.11
+CO2/CH4,excluded,"Facilitated transport, redox-carrier, or liquid-phase membrane",110,0.72
+CO2/CH4,excluded,Thickness unit or OCR anomaly,64,0.42
+CO2/CH4,excluded,Missing publication year,50,0.33
+CO2/CH4,excluded,Selectivity above 500 measurable-flux cutoff,31,0.20
+CO2/CH4,excluded,Secondary review or perspective compilation,20,0.13
+CO2/CH4,excluded,Primary-PDF verification exclusion (figure/source/protocol error),15,0.10
+CO2/CH4,excluded,Triad consistency or completeness filter,8,0.05
+CO2/N2,retained,Retained eligible observations (final curated dataset),3570,31.59
+CO2/N2,excluded,Missing selective-layer thickness or apparent-permeability proxy,3033,26.84
+CO2/N2,excluded,Missing permeability or selectivity,2825,25.00
+CO2/N2,excluded,Flagged performance consistency conflict or review required,817,7.23
+CO2/N2,excluded,"Facilitated transport, redox-carrier, or liquid-phase membrane",523,4.63
+CO2/N2,excluded,Secondary review or perspective compilation,164,1.45
+CO2/N2,excluded,Duplicate publication or record deduplication,161,1.42
+CO2/N2,excluded,Flagged condition or metadata conflict,139,1.23
+CO2/N2,excluded,Thickness unit or OCR anomaly,29,0.26
+CO2/N2,excluded,Missing publication year,27,0.24
+CO2/N2,excluded,Primary-PDF verification exclusion (figure/source/protocol error),7,0.06
+CO2/N2,excluded,Computational simulation (non-experimental),3,0.03
+CO2/N2,excluded,Selectivity above 500 measurable-flux cutoff,2,0.02
+CO2/N2,excluded,Triad consistency or completeness filter,2,0.02
+O2/N2,retained,Retained eligible observations (final curated dataset),2304,36.38
+O2/N2,excluded,Missing permeability or selectivity,2007,31.69
+O2/N2,excluded,Missing selective-layer thickness or apparent-permeability proxy,909,14.35
+O2/N2,excluded,Flagged performance consistency conflict or review required,454,7.17
+O2/N2,excluded,Secondary review or perspective compilation,209,3.30
+O2/N2,excluded,Duplicate publication or record deduplication,168,2.65
+O2/N2,excluded,"Facilitated transport, redox-carrier, or liquid-phase membrane",126,1.99
+O2/N2,excluded,Flagged condition or metadata conflict,58,0.92
+O2/N2,excluded,Thickness unit or OCR anomaly,37,0.58
+O2/N2,excluded,Computational simulation (non-experimental),27,0.43
+O2/N2,excluded,Primary-PDF verification exclusion (figure/source/protocol error),26,0.41
+O2/N2,excluded,Missing publication year,4,0.06
+O2/N2,excluded,Triad consistency or completeness filter,3,0.05
+O2/N2,excluded,Selectivity above 500 measurable-flux cutoff,1,0.02

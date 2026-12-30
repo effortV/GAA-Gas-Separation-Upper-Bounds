@@ -1,0 +1,47 @@
+separation,specimen,year,material_family,p_fast_barrer,alpha,ratio_to_r08,doi
+CO2/CH4,6FDA-TAPOB 30 wt % SiO2,2005,Polyimide,23,95,0.873449,10.1002/polb.20692
+CO2/CH4,TMOS/MTMS 20 wt % SiO₂,2008,Polyimide,28,62,0.614207,10.1002/app.28145
+CO2/CH4,TMOS/MTMS 30 wt % SiO₂,2008,Polyimide,44,59,0.693812,10.1002/app.28145
+CO2/CH4,TMOS/MTMS 50 wt % SiO₂,2008,Polyimide,133,48,0.85877,10.1002/app.28145
+CO2/CH4,"6FDA-durene (2.0 atm, 35 °C)",2001,Polyimide,677.8,20.18,0.66967,10.1016/s0376-7388(01)00333-7
+CO2/CH4,PIM-PI-1,2008,Polyimide,1100,14.3,0.570233,10.1002/adma.200702400
+CO2/CH4,PIM-PI-8,2008,Polyimide,3700,14.2,0.897132,10.1002/adma.200702400
+CO2/CH4,"Teflon AF 2400 (pure gas, 25 °C, 50 psig, 18 μm)",1996,Perfluoropolymer,3900,6.5,0.418943,10.1016/0376-7388(95)00193-x
+CO2/CH4,"PMP (35 °C, 4 psig)",1996,Other glassy polymer,9000,3.33333,0.29505,10.1016/s0376-7388(96)00183-4
+CO2/CH4,"Copoly 95/5 (30°C, vacuum)",1994,Rubbery/PEO-based,32000,3.2,0.458312,10.5360/membrane.19.250
+CO2/CH4,"Blend 99/1 (30°C, vacuum)",1994,Rubbery/PEO-based,35000,1.52174,0.225484,10.5360/membrane.19.250
+CO2/N2,"PEGda700 (23 °C, 6.8 atm)",2004,Rubbery/PEO-based,70,70,0.77657,10.1002/adfm.200305136
+CO2/N2,DB30/MM9 (70/30) (25 °C),1999,Rubbery/PEO-based,141,67,0.947246,10.1016/s0376-7388(99)00080-0
+CO2/N2,DM23/MM9 (90/10) (25 °C),1999,Rubbery/PEO-based,145,66,0.94219,10.1016/s0376-7388(99)00080-0
+CO2/N2,"DM14/MM23 (30/70) (cooling, 25 °C)",1999,Rubbery/PEO-based,240,65,1.1048,10.1016/s0376-7388(99)00080-0
+CO2/N2,"DM14/MM23 (30/70) (heating, 25 °C)",1999,Rubbery/PEO-based,250,62,1.06881,10.1016/s0376-7388(99)00080-0
+CO2/N2,DM23/MM9 (90/10) (50 °C),1999,Rubbery/PEO-based,290,38,0.689625,10.1016/s0376-7388(99)00080-0
+CO2/N2,"DM69/MM9 (90/10) (cooling, 50 °C)",1999,Rubbery/PEO-based,510,36,0.794374,10.1016/s0376-7388(99)00080-0
+CO2/N2,PIM7,2007,PIM,1100,26.1905,0.754146,10.1016/j.memsci.2007.01.034
+CO2/N2,PIM1,2007,PIM,2300,25,0.929333,10.1016/j.memsci.2007.01.034
+O2/N2,ternary (0.6% PEsI),2003,Other glassy polymer,0.234,13,0.828126,10.1002/ange.200390272
+O2/N2,"polytriazole (O2, 50 °C, 6 bar)",1989,Other/unspecified,2,10,0.930272,10.1016/s0376-7388(00)81168-0
+O2/N2,"PU50PS50 IPN (synth 25°C; 30°C, 4 atm)",1990,Other/unspecified,2.2,8.14815,0.770858,10.1002/pat.1990.220010307
+O2/N2,1,1995,Other glassy polymer,3,7.7,0.769448,10.1002/app.1995.070580909
+O2/N2,2,1995,Other glassy polymer,3.5,7,0.71879,10.1002/app.1995.070580909
+O2/N2,"TBFBP/IA (35 °C, 2 atm)",1995,Other glassy polymer,4.84,6.87,0.746976,10.1002/polb.1995.090330905
+O2/N2,PPO/poly(II) 30 wt.%,1993,Other glassy polymer,8.39307,6.8,0.814805,10.1135/cccc19932552
+O2/N2,6FDA/IPDA/m-PDA,1993,Polyimide,12,6.7,0.85511,10.1016/0032-3861(93)90571-q
+O2/N2,PPO/poly(III) 20 wt.%,1993,Other glassy polymer,12.3059,6.3,0.807638,10.1135/cccc19932552
+O2/N2,PPO/poly(V) 10 wt.%,1993,Other glassy polymer,13.2915,6.2,0.805701,10.1135/cccc19932552
+O2/N2,poly(BPOMH),1999,Other glassy polymer,19.7,5.71,0.795388,10.1002/(sici)1099-0518(19991115)37:22<4135::aid-pola12>3.0.co;2-9
+O2/N2,PIM-7,2006,PIM,150,5.5,1.09624,10.1002/masy.200651356
+O2/N2,PIM-1,2006,PIM,200,4.5,0.943638,10.1002/masy.200651356
+O2/N2,"PIM-1 (30 °C, 200 mbar)",2005,PIM,370,4,0.934988,10.1016/j.memsci.2005.01.009
+O2/N2,"Hybrid membrane 25% TEOS (30 °C, 0.05 MPa)",2007,Rubbery/PEO-based,370.19,3.45,0.806501,10.1016/j.memsci.2007.07.002
+O2/N2,"Hybrid membrane 15% TEOS (30 °C, 0.05 MPa)",2007,Rubbery/PEO-based,435.22,3.22,0.774544,10.1016/j.memsci.2007.07.002
+O2/N2,"poly(TMSP-co-PP) (60:40) (30 °C, ~400 μm)",1995,Other glassy polymer,438,2.9,0.698355,10.1002/polb.1995.090330214
+O2/N2,"PDMS crosslinked membrane after hydrolyze (20 °C, 0.05 MPa)",2007,Rubbery/PEO-based,595.51,2.89,0.734721,10.1016/j.memsci.2007.07.002
+O2/N2,"Hybrid membrane 0% TEOS (30 °C, 0.05 MPa)",2007,Rubbery/PEO-based,639.69,2.85,0.733762,10.1016/j.memsci.2007.07.002
+O2/N2,"PDMS crosslinked membrane before hydrolyze (20 °C, 0.05 MPa)",2007,Rubbery/PEO-based,672.83,2.76,0.716953,10.1016/j.memsci.2007.07.002
+O2/N2,"PDMS crosslinked membrane before hydrolyze (20 °C, 0.1 MPa)",2007,Rubbery/PEO-based,680.95,2.72,0.70806,10.1016/j.memsci.2007.07.002
+O2/N2,"PDMS crosslinked membrane after hydrolyze (50 °C, 0.05 MPa)",2007,Rubbery/PEO-based,847,2.7,0.73045,10.1016/j.memsci.2007.07.002
+O2/N2,PMSP-PDMS composite,1989,Substituted polyacetylene,5000,2.5,0.925246,10.1016/0950-4214(89)80021-0
+O2/N2,"PMSP NbCl5 annealed 120°C (N2, 1 h) (120 °C)",1995,Substituted polyacetylene,8000,2.28571,0.919104,10.1016/0376-7388(95)00065-k
+O2/N2,"PMSP TaCl5(A) annealed 120°C (N2, 1 h) (120 °C)",1995,Substituted polyacetylene,9500,1.9,0.787532,10.1016/0376-7388(95)00065-k
+O2/N2,PMSP thick film (fresh),1989,Substituted polyacetylene,15000,1.4,0.629003,10.1016/0950-4214(89)80021-0
