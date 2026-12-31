@@ -1,16 +1,19 @@
 analysis_module,scope_or_separation,metric_or_cohort,period_or_stratum,baseline_value,adjusted_or_measured_value,delta_pct,n_items,notes
-blind_test_summary,Pooled,matched_records,all_15_papers,,105.0,,137,matched=105/137; omitted=32; extra_db=31; excluded_touched_dois=87
-blind_test_summary,Pooled,omitted_truth_records,all_15_papers,,32.0,,137,"B02=18, B04=12, B09=2 unextracted plot-series records; itemized in blind_test_15papers_item_audit.csv"
-blind_test_summary,Pooled,extra_db_records,all_15_papers,,31.0,,31,"B01=1, B03=5, B08=12, B09=9, B15=4 unmatched DB rows; itemized in blind_test_15papers_item_audit.csv"
-blind_test_summary,Pooled,matched_accuracy,all_15_papers,,0.9622,,1190,correct=1145; wrong=37; miss=8; extra_gaa_fields=7
-blind_test_summary,Pooled,matched_precision_non_missing,all_15_papers,,0.9687,,1182,Non-missing matched fields
-blind_test_summary,Pooled,matched_missing_rate,all_15_papers,,0.0067,,1190,missing=8/1190
-blind_test_summary,Pooled,matched_pair_precision_5pct,all_15_papers,,0.9327,,104,"97/104 complete matched (Pfast, alpha) pairs within +/-5%"
-blind_test_summary,Pooled,matched_pair_recall_5pct,all_15_papers,,0.9238,,105,97/105 matched reference pairs within +/-5%
-blind_test_summary,Pooled,matched_pair_f1_5pct,all_15_papers,,0.9282,,105,Harmonic mean of matched pair precision and recall (+/-5%)
-blind_test_summary,Pooled,matched_pair_precision_10pct,all_15_papers,,0.9519,,104,"99/104 complete matched (Pfast, alpha) pairs within +/-10%"
-blind_test_summary,Pooled,matched_pair_recall_10pct,all_15_papers,,0.9429,,105,99/105 matched reference pairs within +/-10%
-blind_test_summary,Pooled,matched_pair_f1_10pct,all_15_papers,,0.9474,,105,Harmonic mean of matched pair precision and recall (+/-10%)
+blind_test_summary,Pooled,matched_records,all_15_papers,,104.0,,137,matched=104/137; omitted=33; extra_db=32; excluded_touched_dois=87
+blind_test_summary,Pooled,omitted_truth_records,all_15_papers,,33.0,,137,"B02=18, B04=12, B09=2 unextracted plot-series + B11=1 Table II Meas. 1; itemized in blind_test_15papers_item_audit.csv"
+blind_test_summary,Pooled,extra_db_records,all_15_papers,,32.0,,32,"B01=1, B03=5, B08=12, B09=9, B11=1, B15=4 unmatched DB rows; itemized in blind_test_15papers_item_audit.csv"
+blind_test_summary,Pooled,record_match_coverage,all_15_papers,,0.7591,,137,104/137 primary-PDF reference records matched
+blind_test_summary,Pooled,all_reference_pair_pass_5pct,all_15_papers,,0.708,,137,97/137 primary-PDF reference records with both Pfast and alpha within +/-5%
+blind_test_summary,Pooled,all_reference_pair_pass_10pct,all_15_papers,,0.7153,,137,98/137 primary-PDF reference records with both Pfast and alpha within +/-10%
+blind_test_summary,Pooled,matched_accuracy,all_15_papers,,0.9652,,1179,correct=1138; wrong=33; miss=8; extra_gaa_fields=7
+blind_test_summary,Pooled,matched_precision_non_missing,all_15_papers,,0.9718,,1171,Non-missing matched fields
+blind_test_summary,Pooled,matched_missing_rate,all_15_papers,,0.0068,,1179,missing=8/1179
+blind_test_summary,Pooled,matched_pair_precision_5pct,all_15_papers,,0.9417,,103,"97/103 complete matched (Pfast, alpha) pairs within +/-5%"
+blind_test_summary,Pooled,matched_pair_recall_5pct,all_15_papers,,0.9327,,104,97/104 matched reference pairs within +/-5%
+blind_test_summary,Pooled,matched_pair_f1_5pct,all_15_papers,,0.9372,,104,Harmonic mean of matched pair precision and recall (+/-5%)
+blind_test_summary,Pooled,matched_pair_precision_10pct,all_15_papers,,0.9515,,103,"98/103 complete matched (Pfast, alpha) pairs within +/-10%"
+blind_test_summary,Pooled,matched_pair_recall_10pct,all_15_papers,,0.9423,,104,98/104 matched reference pairs within +/-10%
+blind_test_summary,Pooled,matched_pair_f1_10pct,all_15_papers,,0.9469,,104,Harmonic mean of matched pair precision and recall (+/-10%)
 blind_test_summary,CO2/CH4,matched_records,5_papers_per_pair,,45.0,,75,matched=45/75; omitted=30; extra_db=6
 blind_test_summary,CO2/CH4,matched_accuracy,5_papers_per_pair,,0.9765,,510,correct=498; wrong=7; miss=5
 blind_test_summary,CO2/CH4,matched_pair_f1_5pct,5_papers_per_pair,,1.0,,45,P=45/45 (100.0%); R=45/45 (100.0%)
@@ -19,34 +22,34 @@ blind_test_summary,CO2/N2,matched_records,5_papers_per_pair,,29.0,,31,matched=29
 blind_test_summary,CO2/N2,matched_accuracy,5_papers_per_pair,,0.9662,,325,correct=314; wrong=8; miss=3
 blind_test_summary,CO2/N2,matched_pair_f1_5pct,5_papers_per_pair,,0.8421,,29,P=24/28 (85.7%); R=24/29 (82.8%)
 blind_test_summary,CO2/N2,matched_pair_f1_10pct,5_papers_per_pair,,0.8772,,29,P=25/28 (89.3%); R=25/29 (86.2%)
-blind_test_summary,O2/N2,matched_records,5_papers_per_pair,,31.0,,31,matched=31/31; omitted=0; extra_db=4
-blind_test_summary,O2/N2,matched_accuracy,5_papers_per_pair,,0.938,,355,correct=333; wrong=22; miss=0
-blind_test_summary,O2/N2,matched_pair_f1_5pct,5_papers_per_pair,,0.9032,,31,P=28/31 (90.3%); R=28/31 (90.3%)
-blind_test_summary,O2/N2,matched_pair_f1_10pct,5_papers_per_pair,,0.9355,,31,P=29/31 (93.5%); R=29/31 (93.5%)
-blind_test_summary,Pooled,modality_accuracy_all_fields,text,,0.9809,,889,correct=872; wrong=17
-blind_test_summary,Pooled,modality_accuracy_all_fields,table,,0.9918,,122,correct=121; wrong=1
+blind_test_summary,O2/N2,matched_records,5_papers_per_pair,,30.0,,31,matched=30/31; omitted=1; extra_db=5
+blind_test_summary,O2/N2,matched_accuracy,5_papers_per_pair,,0.9477,,344,correct=326; wrong=18; miss=0
+blind_test_summary,O2/N2,matched_pair_f1_5pct,5_papers_per_pair,,0.9333,,30,P=28/30 (93.3%); R=28/30 (93.3%)
+blind_test_summary,O2/N2,matched_pair_f1_10pct,5_papers_per_pair,,0.9333,,30,P=28/30 (93.3%); R=28/30 (93.3%)
+blind_test_summary,Pooled,modality_accuracy_all_fields,text,,0.983,,881,correct=866; wrong=15
+blind_test_summary,Pooled,modality_accuracy_all_fields,table,,1.0,,120,correct=120; wrong=0
 blind_test_summary,Pooled,modality_accuracy_all_fields,figure,,0.8515,,101,correct=86; wrong=15
-blind_test_summary,Pooled,modality_accuracy_all_fields,derived,,0.9429,,70,correct=66; wrong=4
-blind_test_summary,Pooled,modality_accuracy_performance_fields,table,,0.9906,,106,correct=105; wrong=1
+blind_test_summary,Pooled,modality_accuracy_all_fields,derived,,0.9565,,69,correct=66; wrong=3
+blind_test_summary,Pooled,modality_accuracy_performance_fields,table,,1.0,,104,correct=104; wrong=0
 blind_test_summary,Pooled,modality_accuracy_performance_fields,text,,1.0,,30,correct=30; wrong=0
-blind_test_summary,Pooled,modality_accuracy_performance_fields,derived,,0.9429,,70,correct=66; wrong=4
+blind_test_summary,Pooled,modality_accuracy_performance_fields,derived,,0.9565,,69,correct=66; wrong=3
 blind_test_summary,Pooled,modality_accuracy_performance_fields,figure,,0.8515,,101,correct=86; wrong=15
-blind_test_summary,Pooled,stratum_matched_accuracy,table_text_only,,0.9775,,489,papers=9; matched=41/41; correct=478/489
+blind_test_summary,Pooled,stratum_matched_accuracy,table_text_only,,0.9854,,478,papers=9; matched=40/41; correct=471/478
 blind_test_summary,Pooled,stratum_matched_accuracy,mixed_fig_tt,,0.97,,467,papers=3; matched=43/57; correct=453/467
 blind_test_summary,Pooled,stratum_matched_accuracy,figure_only,,0.9145,,234,papers=3; matched=21/39; correct=214/234
-blind_test_summary,Pooled,field_matched_accuracy,material_class,,0.8762,,105,correct=92; wrong=13; miss=0; extra_gaa=0
-blind_test_summary,Pooled,field_matched_accuracy,material_detail,,0.9905,,105,correct=104; wrong=1; miss=0; extra_gaa=0
-blind_test_summary,Pooled,field_matched_accuracy,preparation,,0.9905,,105,correct=104; wrong=1; miss=0; extra_gaa=0
-blind_test_summary,Pooled,field_matched_accuracy,membrane_form,,1.0,,105,correct=105; wrong=0; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,material_class,,0.875,,104,correct=91; wrong=13; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,material_detail,,1.0,,104,correct=104; wrong=0; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,preparation,,1.0,,104,correct=104; wrong=0; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,membrane_form,,1.0,,104,correct=104; wrong=0; miss=0; extra_gaa=0
 blind_test_summary,Pooled,field_matched_accuracy,thickness_um,,0.9,,50,correct=45; wrong=0; miss=5; extra_gaa=1
-blind_test_summary,Pooled,field_matched_accuracy,gas_test_type,,1.0,,105,correct=105; wrong=0; miss=0; extra_gaa=0
-blind_test_summary,Pooled,field_matched_accuracy,selectivity_type,,1.0,,105,correct=105; wrong=0; miss=0; extra_gaa=0
-blind_test_summary,Pooled,field_matched_accuracy,temperature,,1.0,,96,correct=96; wrong=0; miss=0; extra_gaa=0
-blind_test_summary,Pooled,field_matched_accuracy,pressure_bar,,0.9714,,105,correct=102; wrong=2; miss=1; extra_gaa=0
-blind_test_summary,Pooled,field_matched_accuracy,p_fast,,0.9429,,105,correct=99; wrong=5; miss=1; extra_gaa=0
-blind_test_summary,Pooled,field_matched_accuracy,p_slow,,0.899,,99,correct=89; wrong=9; miss=1; extra_gaa=6
-blind_test_summary,Pooled,field_matched_accuracy,alpha,,0.9429,,105,correct=99; wrong=6; miss=0; extra_gaa=0
-blind_test_summary,Pooled,same_measurement_printed_vs_digitized,B02_B04_overlap,,1.0,,4,4/4 values (B02 Pebax 12 bar CO2/CH4/alpha; B04 MOC-1-4F-30.77% DMF CO2) within +/-1.6% of printed prose; MdARE=0.57%
+blind_test_summary,Pooled,field_matched_accuracy,gas_test_type,,1.0,,104,correct=104; wrong=0; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,selectivity_type,,1.0,,104,correct=104; wrong=0; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,temperature,,1.0,,95,correct=95; wrong=0; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,pressure_bar,,0.9712,,104,correct=101; wrong=2; miss=1; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,p_fast,,0.9519,,104,correct=99; wrong=4; miss=1; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,p_slow,,0.898,,98,correct=88; wrong=9; miss=1; extra_gaa=6
+blind_test_summary,Pooled,field_matched_accuracy,alpha,,0.9519,,104,correct=99; wrong=5; miss=0; extra_gaa=0
+blind_test_summary,Pooled,same_measurement_printed_vs_digitized,B02_B04_small_sample,,1.0,,4,"4/4 values across 2 membranes (3 directly printed prose permeabilities: B02 59.65/3.22, B04 591; plus 1 derived reference selectivity: B02 59.65/3.22=18.52) within +/-1.6%; MdARE=0.57%"
 quota_saturation_67_queries,Pooled,crossref_api_call_saturation_rate,1980-2026_16yr_slices,,0.9453,,201,saturated=190/201; n_queries=67
 quota_saturation_67_queries,CO2/CH4,crossref_api_call_saturation_rate,1980-2026_16yr_slices,,0.9815,,54,queries=18; cap=120; saturated=53/54; median_raw_hits=364594
 quota_saturation_67_queries,CO2/CH4,crossref_cumulative_unique_dois,all_queries_combined,,3376.0,,18,pct_50q_final=59.57; pct_75q_final=83.29
@@ -312,6 +315,6 @@ missed_landmark_scenario_A_plus_Masuda1983,O2/N2,pure_polymer_2026_neat_single_f
 missed_landmark_scenario_A_plus_Masuda1983,O2/N2,pure_polymer_2026_incl_tr_fixed_ratio_R08_vs_A,2026,2.738537,2.738537,0.0,1,Incremental shift adding Masuda 1983 PTMSP on top of Scenario A
 missed_landmark_scenario_A_plus_Masuda1983,O2/N2,milestones_all_material_fixed_ratio_R08_vs_A,<=2008,3.457847,3.457847,0.0,878,Incremental fixed-slope shift adding Masuda 1983 PTMSP on top of Scenario A
 missed_landmark_scenario_A_plus_Masuda1983,O2/N2,milestones_pure_polymer_excl_tr_fixed_ratio_R08_vs_A,<=2008,1.096238,1.096238,0.0,522,Incremental fixed-slope shift adding Masuda 1983 PTMSP on top of Scenario A
-residual_table_cited_sensitivity,CO2/CH4,all_material_2026_fixed_ratio_R08,drop_4_cited_rows_B01_B03,10.593883,10.593883,0.0,6283,"Dropped m_1947 (B01), m_13689/m_13693/m_13697 (B03); 0/20 frontier pts changed"
-residual_table_cited_sensitivity,CO2/N2,all_material_2026_fixed_ratio_R08,drop_1_cited_row_B08,5.024809,5.024809,0.0,3569,Dropped m_938 (B08); 0/14 frontier pts changed
-residual_table_cited_sensitivity,O2/N2,all_material_2026_fixed_ratio_R08,drop_4_cited_rows_B15,3.457847,3.457847,0.0,2300,Dropped m_3970-m_3973 (B15); 0/15 frontier pts changed
+residual_table_cited_sensitivity,CO2/CH4,all_material_2026_fixed_ratio_R08,drop_4_audit_flagged_eligible_rows,10.593883,10.593883,0.0,6283,"Dropped 4 cited rows (B01 m_1947, B03 m_13689/13693/13697); 0/20 frontier pts changed"
+residual_table_cited_sensitivity,CO2/N2,all_material_2026_fixed_ratio_R08,drop_5_audit_flagged_eligible_rows,5.024809,5.024809,0.0,3565,"Dropped 1 cited row (B08 m_938) + 4 wrong-P/alpha eligible rows (B07 m_3649, B09 m_4291/4304/4307); 0/14 frontier pts changed"
+residual_table_cited_sensitivity,O2/N2,all_material_2026_fixed_ratio_R08,drop_7_audit_flagged_eligible_rows,3.457847,3.457847,0.0,2297,Dropped 4 cited rows (B15 m_3970-3973) + 2 wrong-P/alpha eligible rows (B12 m_3405/3406) + 1 dup row (B11 m_6104); 0/15 frontier pts changed

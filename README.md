@@ -20,8 +20,8 @@ data/
   exclusion_summary.csv                       # Record-level curation and exclusion ledger (32,856 extracted -> 12,161 eligible)
   paired_pure_vs_mixed_summary.csv            # Paired same-membrane pure-gas vs. mixed-gas statistics (478 membranes, 198 DOIs; membrane-level & DOI-clustered Wilcoxon)
   uncertainty_and_sensitivity_summary.csv     # Quantile bounds, DOI-cluster bootstrap CIs, error propagation, and scope sensitivity
-  blind_test_15papers_item_audit.csv          # Item-by-item primary-PDF audit ledger for the 15 unseen blind-test papers (105 matched, 32 omitted, 31 extra DB rows)
-  blind_test_and_sensitivity_summary.csv      # 15-paper blind-test metrics, 67-query quota saturation, residual cited-row check, and 2007-2019 landmark sensitivity
+  blind_test_15papers_item_audit.csv          # Item-by-item primary-PDF audit ledger for the 15 unseen blind-test papers (104 matched, 33 omitted, 32 extra DB rows)
+  blind_test_and_sensitivity_summary.csv      # 15-paper blind-test metrics (matched & whole-record coverage), 67-query quota saturation, audit-flagged 16-row check, and 2007-2019 landmark sensitivity
 
 scripts/
   analyze_upper_bounds.py                     # Recomputes milestones, polymer sub-cohorts, bootstraps, LOPO, ablation, Wilcoxon (membrane & DOI-clustered), and item-level blind-test checks

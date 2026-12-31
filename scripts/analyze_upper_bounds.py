@@ -446,17 +446,17 @@ def verify_blind_test_and_sensitivity(df_bts: pd.DataFrame, df_item: pd.DataFram
     ]
     assert list(df_bts.columns) == expected_cols, f"Unexpected columns: {list(df_bts.columns)}"
 
-    # 1. Recompute 15-paper blind-test metrics directly from item-level audit table (168 rows: 105 matched + 32 omitted + 31 extra DB)
+    # 1. Recompute 15-paper blind-test metrics directly from item-level audit table (169 rows: 104 matched + 33 omitted + 32 extra DB)
     m_df = df_item[df_item["row_status"] == "matched"]
     o_df = df_item[df_item["row_status"] == "omitted_truth_record"]
     e_df = df_item[df_item["row_status"] == "extra_db_record"]
-    assert len(m_df) == 105 and len(o_df) == 32 and len(e_df) == 31 and len(m_df) + len(o_df) == 137
+    assert len(m_df) == 104 and len(o_df) == 33 and len(e_df) == 32 and len(m_df) + len(o_df) == 137
 
     tot_eval = int(m_df["n_eval_fields"].sum())
     tot_c = int(m_df["n_correct"].sum())
     tot_w = int(m_df["n_wrong"].sum())
     tot_m = int(m_df["n_missing"].sum())
-    assert tot_eval == tot_c + tot_w + tot_m == 1190
+    assert tot_eval == tot_c + tot_w + tot_m == 1179
 
     bt = df_bts[df_bts["analysis_module"] == "blind_test_summary"]
     def bt_val(scope: str, metric: str) -> float:
@@ -465,6 +465,7 @@ def verify_blind_test_and_sensitivity(df_bts: pd.DataFrame, df_item: pd.DataFram
     assert_close(tot_c / tot_eval, bt_val("Pooled", "matched_accuracy"), "item-recomputed matched_accuracy", rtol=5e-4)
     assert_close(tot_c / (tot_c + tot_w), bt_val("Pooled", "matched_precision_non_missing"), "item-recomputed non_missing_precision", rtol=5e-4)
     assert_close(tot_m / tot_eval, bt_val("Pooled", "matched_missing_rate"), "item-recomputed matched_missing_rate", rtol=5e-3, atol=1e-4)
+    assert_close(len(m_df) / 137.0, bt_val("Pooled", "record_match_coverage"), "item-recomputed record_match_coverage", rtol=5e-4)
 
     gaa_complete = int((m_df["gaa_p_fast"].notna() & m_df["gaa_alpha"].notna()).sum())
     c5 = int(m_df["pair_pass_5pct"].sum())
@@ -477,6 +478,7 @@ def verify_blind_test_and_sensitivity(df_bts: pd.DataFrame, df_item: pd.DataFram
     assert_close(r5, bt_val("Pooled", "matched_pair_recall_5pct"), "item-recomputed pair R5", rtol=5e-4)
     assert_close(f5, bt_val("Pooled", "matched_pair_f1_5pct"), "item-recomputed pair F1_5", rtol=5e-4)
     assert_close(f10, bt_val("Pooled", "matched_pair_f1_10pct"), "item-recomputed pair F1_10", rtol=5e-4)
+    assert_close(c5 / 137.0, bt_val("Pooled", "all_reference_pair_pass_5pct"), "item-recomputed all_ref_pair5", rtol=5e-4)
 
     for sep in SEPARATIONS:
         sm = m_df[m_df["separation"] == sep]
@@ -618,9 +620,9 @@ def main() -> int:
     macc_val = float(bt_pool.loc[bt_pool["metric_or_cohort"] == "matched_accuracy", "adjusted_or_measured_value"].iloc[0])
     f5_val = float(bt_pool.loc[bt_pool["metric_or_cohort"] == "matched_pair_f1_5pct", "adjusted_or_measured_value"].iloc[0])
     q_sat = float(df_bts[(df_bts["analysis_module"] == "quota_saturation_67_queries") & (df_bts["scope_or_separation"] == "Pooled")].iloc[0]["adjusted_or_measured_value"])
-    print(f"  Zero-contact blind test (15 papers, 168 item rows: 105 matched, 32 omitted, 31 extra DB): matched_acc={macc_val:.4f}, matched_pair_F1(±5%)={f5_val:.4f}")
+    print(f"  Zero-contact blind test (15 papers, 169 item rows: 104 matched [75.9% of 137], 33 omitted, 32 extra DB): matched_acc={macc_val:.4f}, matched_pair_F1(±5%)={f5_val:.4f}, all-ref ±5% pair pass=97/137 (70.8%)")
     print(f"  67-query Crossref audit (201 16-yr calls): saturation_rate={q_sat:.4f}")
-    print("  Residual table-cited (9 rows) & 2007-2019 missed-landmark (+133 obs) sensitivity verified (0.00% shift on 2026 cross-material fixed bounds)")
+    print("  Audit-flagged eligible rows (16 rows: 9 cited + 6 wrong P/alpha + 1 B11 dup) & 2007-2019 missed-landmark (+133 obs) sensitivity verified (0.00% shift on 2026 cross-material fixed bounds)")
 
     if args.plot:
         make_verification_plot(df_2008, df_2026, REPO_ROOT / "figures_check" / "upper_bounds_verification.png")
