@@ -8,8 +8,9 @@ Reads the anonymized observation-level and paired tables plus summary benchmarks
 4. Recompute B=2,000 DOI-cluster bootstrap CIs (seed=2026), full-corpus & Pareto quantile bounds,
    sample-size-equalized era bootstrap (seed=2127), leave-one-publication-out (LOPO) sensitivity,
    and multimodal ablation (excluding figure-derived records).
-5. Recompute paired pure-gas vs. mixed-gas medians, IQRs, and Wilcoxon signed-rank p-values from anonymized_paired_pure_vs_mixed_478.csv.
-6. Optionally generate a three-panel log-log verification figure (--plot).
+5. Recompute paired pure-gas vs. mixed-gas medians, IQRs, and both membrane-level and DOI-clustered Wilcoxon signed-rank p-values from anonymized_paired_pure_vs_mixed_478.csv.
+6. Independently recompute all 15-paper zero-contact blind-test metrics (matched field accuracy, non-missing precision, complete (Pfast, alpha) pair P/R/F1, omitted/extra accounting, and modality breakdown) directly from blind_test_15papers_item_audit.csv.
+7. Optionally generate a three-panel log-log verification figure (--plot).
 """
 
 from __future__ import annotations
@@ -375,6 +376,18 @@ def verify_paired_wilcoxon_from_obs(df_pairs: pd.DataFrame, df_paired_sum: pd.Da
                 tol_abs = 5.5e-5 if float(ref_p) >= 1e-3 else 0.0
                 assert_close(pval, float(ref_p), f"{sep} {scope} {prefix} wilcoxon_p", rtol=1e-3, atol=tol_abs)
 
+            doi_col = f"{prefix}_doi_wilcoxon_p"
+            if doi_col in row and pd.notna(row[doi_col]):
+                s_tmp = sub.copy()
+                s_tmp["lr"] = np.log(s_tmp[num_col] / s_tmp[den_col])
+                cl = s_tmp.groupby("pub_cluster_id")["lr"].median().to_numpy(dtype=float)
+                nz_c = cl[cl != 0]
+                has_ties_c = len(np.unique(np.abs(nz_c))) < len(nz_c)
+                meth_c = "exact" if (len(nz_c) <= 25 and np.sum(cl == 0) > 0 and not has_ties_c) else "auto"
+                pval_c = float(wilcoxon(cl, method=meth_c).pvalue)
+                tol_abs_c = 5.5e-4 if float(row[doi_col]) >= 1e-2 else 1e-5
+                assert_close(pval_c, float(row[doi_col]), f"{sep} {scope} {prefix} doi_wilcoxon_p", rtol=2e-3, atol=tol_abs_c)
+
 
 def make_verification_plot(df_2008: pd.DataFrame, df_2026: pd.DataFrame, out_path: Path) -> None:
     import matplotlib.pyplot as plt
@@ -418,8 +431,8 @@ def make_verification_plot(df_2008: pd.DataFrame, df_2026: pd.DataFrame, out_pat
 
 
 
-def verify_blind_test_and_sensitivity(df_bts: pd.DataFrame, df_obs: pd.DataFrame, df_ms: pd.DataFrame, df_poly: pd.DataFrame) -> None:
-    """Validate blind-test, 67-query quota saturation, and 2007-2019 missed-landmark sensitivity summaries."""
+def verify_blind_test_and_sensitivity(df_bts: pd.DataFrame, df_item: pd.DataFrame, df_obs: pd.DataFrame, df_ms: pd.DataFrame, df_poly: pd.DataFrame) -> None:
+    """Recompute 15-paper blind-test metrics directly from blind_test_15papers_item_audit.csv and validate quota/landmark sensitivity."""
     expected_cols = [
         "analysis_module",
         "scope_or_separation",
@@ -433,27 +446,44 @@ def verify_blind_test_and_sensitivity(df_bts: pd.DataFrame, df_obs: pd.DataFrame
     ]
     assert list(df_bts.columns) == expected_cols, f"Unexpected columns: {list(df_bts.columns)}"
 
-    # 1. Blind-test internal consistency (15 zero-contact papers, 105 matched records, 1,166 compared fields)
+    # 1. Recompute 15-paper blind-test metrics directly from item-level audit table (168 rows: 105 matched + 32 omitted + 31 extra DB)
+    m_df = df_item[df_item["row_status"] == "matched"]
+    o_df = df_item[df_item["row_status"] == "omitted_truth_record"]
+    e_df = df_item[df_item["row_status"] == "extra_db_record"]
+    assert len(m_df) == 105 and len(o_df) == 32 and len(e_df) == 31 and len(m_df) + len(o_df) == 137
+
+    tot_eval = int(m_df["n_eval_fields"].sum())
+    tot_c = int(m_df["n_correct"].sum())
+    tot_w = int(m_df["n_wrong"].sum())
+    tot_m = int(m_df["n_missing"].sum())
+    assert tot_eval == tot_c + tot_w + tot_m == 1190
+
     bt = df_bts[df_bts["analysis_module"] == "blind_test_summary"]
-    pooled_acc = bt[(bt["scope_or_separation"] == "Pooled") & (bt["metric_or_cohort"] == "matched_accuracy")].iloc[0]
-    assert int(pooled_acc["n_items"]) == 1166
-    assert_close(float(pooled_acc["adjusted_or_measured_value"]), 1110.0 / 1166.0, "blind pooled matched accuracy", rtol=5e-4)
-    pooled_prec = bt[(bt["scope_or_separation"] == "Pooled") & (bt["metric_or_cohort"] == "matched_precision_non_missing")].iloc[0]
-    assert int(pooled_prec["n_items"]) == 1158
-    assert_close(float(pooled_prec["adjusted_or_measured_value"]), 1110.0 / 1158.0, "blind pooled non-missing precision", rtol=5e-4)
-    pair_acc = bt[(bt["scope_or_separation"].isin(SEPARATIONS)) & (bt["metric_or_cohort"] == "matched_accuracy")]
-    assert int(pair_acc["n_items"].sum()) == 1166
-    strat_acc = bt[bt["metric_or_cohort"] == "stratum_matched_accuracy"]
-    assert int(strat_acc["n_items"].sum()) == 1166
+    def bt_val(scope: str, metric: str) -> float:
+        return float(bt[(bt["scope_or_separation"] == scope) & (bt["metric_or_cohort"] == metric)]["adjusted_or_measured_value"].iloc[0])
+
+    assert_close(tot_c / tot_eval, bt_val("Pooled", "matched_accuracy"), "item-recomputed matched_accuracy", rtol=5e-4)
+    assert_close(tot_c / (tot_c + tot_w), bt_val("Pooled", "matched_precision_non_missing"), "item-recomputed non_missing_precision", rtol=5e-4)
+    assert_close(tot_m / tot_eval, bt_val("Pooled", "matched_missing_rate"), "item-recomputed matched_missing_rate", rtol=5e-3, atol=1e-4)
+
+    gaa_complete = int((m_df["gaa_p_fast"].notna() & m_df["gaa_alpha"].notna()).sum())
+    c5 = int(m_df["pair_pass_5pct"].sum())
+    c10 = int(m_df["pair_pass_10pct"].sum())
+    p5, r5 = c5 / gaa_complete, c5 / len(m_df)
+    f5 = 2 * p5 * r5 / (p5 + r5)
+    p10, r10 = c10 / gaa_complete, c10 / len(m_df)
+    f10 = 2 * p10 * r10 / (p10 + r10)
+    assert_close(p5, bt_val("Pooled", "matched_pair_precision_5pct"), "item-recomputed pair P5", rtol=5e-4)
+    assert_close(r5, bt_val("Pooled", "matched_pair_recall_5pct"), "item-recomputed pair R5", rtol=5e-4)
+    assert_close(f5, bt_val("Pooled", "matched_pair_f1_5pct"), "item-recomputed pair F1_5", rtol=5e-4)
+    assert_close(f10, bt_val("Pooled", "matched_pair_f1_10pct"), "item-recomputed pair F1_10", rtol=5e-4)
+
+    for sep in SEPARATIONS:
+        sm = m_df[m_df["separation"] == sep]
+        assert_close(sm["n_correct"].sum() / sm["n_eval_fields"].sum(), bt_val(sep, "matched_accuracy"), f"{sep} item matched_accuracy", rtol=5e-4)
+
     mod_all = bt[bt["metric_or_cohort"] == "modality_accuracy_all_fields"]
-    assert int(mod_all["n_items"].sum()) == 1158
-    p_prec = bt[(bt["scope_or_separation"] == "Pooled") & (bt["metric_or_cohort"] == "pair_matched_precision_5pct")].iloc[0]
-    p_rec = bt[(bt["scope_or_separation"] == "Pooled") & (bt["metric_or_cohort"] == "pair_matched_recall_5pct")].iloc[0]
-    p_f1 = bt[(bt["scope_or_separation"] == "Pooled") & (bt["metric_or_cohort"] == "pair_matched_f1_5pct")].iloc[0]
-    assert int(p_prec["n_items"]) == 104 and int(p_rec["n_items"]) == 105
-    assert_close(float(p_prec["adjusted_or_measured_value"]), 96.0 / 104.0, "blind pair matched precision", rtol=5e-4)
-    assert_close(float(p_rec["adjusted_or_measured_value"]), 96.0 / 105.0, "blind pair matched recall", rtol=5e-4)
-    assert_close(float(p_f1["adjusted_or_measured_value"]), 2.0 * (96.0 / 104.0) * (96.0 / 105.0) / ((96.0 / 104.0) + (96.0 / 105.0)), "blind pair matched F1", rtol=5e-4)
+    assert int(mod_all["n_items"].sum()) == tot_c + tot_w
 
     # 2. 67-query quota saturation consistency
     qs = df_bts[df_bts["analysis_module"] == "quota_saturation_67_queries"]
@@ -489,6 +519,10 @@ def verify_blind_test_and_sensitivity(df_bts: pd.DataFrame, df_obs: pd.DataFrame
             if mod == "missed_landmark_scenario_B_full_2007_2019_with_Comesana2019_cross_pair":
                 assert_close(float(r_fx["delta_pct"]), 0.0, f"{sep} Scenario B 2026 all-material fixed shift", atol=1e-6)
 
+    # 4. Residual table-cited sensitivity check (0.00% shift)
+    rc = df_bts[df_bts["analysis_module"] == "residual_table_cited_sensitivity"]
+    assert len(rc) == 3 and np.allclose(rc["delta_pct"].to_numpy(dtype=float), 0.0, atol=1e-6)
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify 2008 and 2026 gas-separation upper bounds.")
@@ -505,6 +539,7 @@ def main() -> int:
     df_paired = pd.read_csv(DATA_DIR / "paired_pure_vs_mixed_summary.csv")
     df_unc = pd.read_csv(DATA_DIR / "uncertainty_and_sensitivity_summary.csv")
     df_bts = pd.read_csv(DATA_DIR / "blind_test_and_sensitivity_summary.csv")
+    df_item = pd.read_csv(DATA_DIR / "blind_test_15papers_item_audit.csv")
 
     tot_extracted = int(df_excl["count"].sum())
     tot_retained = int(df_excl.loc[df_excl["status"] == "retained", "count"].sum())
@@ -577,16 +612,15 @@ def main() -> int:
             f"beta_m/beta_p={row['beta_ratio_median']:.3f} (p={row['beta_ratio_wilcoxon_p']:.2e})"
         )
 
-    print("\n--- 6. Blind-Test, 67-Query Quota & 2007-2019 Missed-Landmark Sensitivity ---")
-    verify_blind_test_and_sensitivity(df_bts, df_obs, df_ms, df_poly)
+    print("\n--- 6. Item-Level Blind Test, 67-Query Quota & Sensitivity Verification ---")
+    verify_blind_test_and_sensitivity(df_bts, df_item, df_obs, df_ms, df_poly)
     bt_pool = df_bts[(df_bts["analysis_module"] == "blind_test_summary") & (df_bts["scope_or_separation"] == "Pooled")]
     macc_val = float(bt_pool.loc[bt_pool["metric_or_cohort"] == "matched_accuracy", "adjusted_or_measured_value"].iloc[0])
-    prec_val = float(bt_pool.loc[bt_pool["metric_or_cohort"] == "matched_precision_non_missing", "adjusted_or_measured_value"].iloc[0])
-    pf1_val = float(bt_pool.loc[bt_pool["metric_or_cohort"] == "pair_matched_f1_5pct", "adjusted_or_measured_value"].iloc[0])
+    f5_val = float(bt_pool.loc[bt_pool["metric_or_cohort"] == "matched_pair_f1_5pct", "adjusted_or_measured_value"].iloc[0])
     q_sat = float(df_bts[(df_bts["analysis_module"] == "quota_saturation_67_queries") & (df_bts["scope_or_separation"] == "Pooled")].iloc[0]["adjusted_or_measured_value"])
-    print(f"  Zero-contact blind test (15 papers, 105 matched records, 1,166 compared fields): matched_acc={macc_val:.4f}, non_missing_prec={prec_val:.4f}, complete-pair F1(+-5%)={pf1_val:.4f}")
+    print(f"  Zero-contact blind test (15 papers, 168 item rows: 105 matched, 32 omitted, 31 extra DB): matched_acc={macc_val:.4f}, matched_pair_F1(±5%)={f5_val:.4f}")
     print(f"  67-query Crossref audit (201 16-yr calls): saturation_rate={q_sat:.4f}")
-    print("  2007-2019 missed-landmark injection (+133 obs across 2026 & historical milestones): baseline & delta_pct parity verified (0.00% shift on 2026 cross-material fixed bounds)")
+    print("  Residual table-cited (9 rows) & 2007-2019 missed-landmark (+133 obs) sensitivity verified (0.00% shift on 2026 cross-material fixed bounds)")
 
     if args.plot:
         make_verification_plot(df_2008, df_2026, REPO_ROOT / "figures_check" / "upper_bounds_verification.png")

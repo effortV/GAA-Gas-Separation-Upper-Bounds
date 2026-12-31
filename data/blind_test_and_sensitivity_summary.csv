@@ -1,50 +1,52 @@
 analysis_module,scope_or_separation,metric_or_cohort,period_or_stratum,baseline_value,adjusted_or_measured_value,delta_pct,n_items,notes
-blind_test_summary,Pooled,matched_accuracy,all_15_papers,,0.952,,1166,papers=15; matched_records=105; correct=1110; wrong=48; miss=8
-blind_test_summary,Pooled,matched_precision_non_missing,all_15_papers,,0.9585,,1158,Non-missing matched fields
-blind_test_summary,CO2/CH4,matched_accuracy,5_papers_per_pair,,0.968,,500,matched_records=45; correct=484; wrong=11; miss=5
-blind_test_summary,CO2/N2,matched_accuracy,5_papers_per_pair,,0.9553,,313,matched_records=29; correct=299; wrong=11; miss=3
-blind_test_summary,O2/N2,matched_accuracy,5_papers_per_pair,,0.9263,,353,matched_records=31; correct=327; wrong=26; miss=0
-blind_test_summary,Pooled,modality_accuracy_all_fields,text,,0.969,,773,correct=749; wrong=24
-blind_test_summary,Pooled,modality_accuracy_all_fields,table,,0.9848,,197,correct=194; wrong=3
-blind_test_summary,Pooled,modality_accuracy_all_fields,figure,,0.8545,,110,correct=94; wrong=16
-blind_test_summary,Pooled,modality_accuracy_all_fields,derived,,0.9359,,78,correct=73; wrong=5
-blind_test_summary,Pooled,modality_accuracy_performance_fields,table,,0.9813,,107,correct=105; wrong=2
-blind_test_summary,Pooled,modality_accuracy_performance_fields,derived,,0.9359,,78,correct=73; wrong=5
-blind_test_summary,Pooled,modality_accuracy_performance_fields,figure,,0.8367,,98,correct=82; wrong=16
+blind_test_summary,Pooled,matched_records,all_15_papers,,105.0,,137,matched=105/137; omitted=32; extra_db=31; excluded_touched_dois=87
+blind_test_summary,Pooled,omitted_truth_records,all_15_papers,,32.0,,137,"B02=18, B04=12, B09=2 unextracted plot-series records; itemized in blind_test_15papers_item_audit.csv"
+blind_test_summary,Pooled,extra_db_records,all_15_papers,,31.0,,31,"B01=1, B03=5, B08=12, B09=9, B15=4 unmatched DB rows; itemized in blind_test_15papers_item_audit.csv"
+blind_test_summary,Pooled,matched_accuracy,all_15_papers,,0.9622,,1190,correct=1145; wrong=37; miss=8; extra_gaa_fields=7
+blind_test_summary,Pooled,matched_precision_non_missing,all_15_papers,,0.9687,,1182,Non-missing matched fields
+blind_test_summary,Pooled,matched_missing_rate,all_15_papers,,0.0067,,1190,missing=8/1190
+blind_test_summary,Pooled,matched_pair_precision_5pct,all_15_papers,,0.9327,,104,"97/104 complete matched (Pfast, alpha) pairs within +/-5%"
+blind_test_summary,Pooled,matched_pair_recall_5pct,all_15_papers,,0.9238,,105,97/105 matched reference pairs within +/-5%
+blind_test_summary,Pooled,matched_pair_f1_5pct,all_15_papers,,0.9282,,105,Harmonic mean of matched pair precision and recall (+/-5%)
+blind_test_summary,Pooled,matched_pair_precision_10pct,all_15_papers,,0.9519,,104,"99/104 complete matched (Pfast, alpha) pairs within +/-10%"
+blind_test_summary,Pooled,matched_pair_recall_10pct,all_15_papers,,0.9429,,105,99/105 matched reference pairs within +/-10%
+blind_test_summary,Pooled,matched_pair_f1_10pct,all_15_papers,,0.9474,,105,Harmonic mean of matched pair precision and recall (+/-10%)
+blind_test_summary,CO2/CH4,matched_records,5_papers_per_pair,,45.0,,75,matched=45/75; omitted=30; extra_db=6
+blind_test_summary,CO2/CH4,matched_accuracy,5_papers_per_pair,,0.9765,,510,correct=498; wrong=7; miss=5
+blind_test_summary,CO2/CH4,matched_pair_f1_5pct,5_papers_per_pair,,1.0,,45,P=45/45 (100.0%); R=45/45 (100.0%)
+blind_test_summary,CO2/CH4,matched_pair_f1_10pct,5_papers_per_pair,,1.0,,45,P=45/45 (100.0%); R=45/45 (100.0%)
+blind_test_summary,CO2/N2,matched_records,5_papers_per_pair,,29.0,,31,matched=29/31; omitted=2; extra_db=21
+blind_test_summary,CO2/N2,matched_accuracy,5_papers_per_pair,,0.9662,,325,correct=314; wrong=8; miss=3
+blind_test_summary,CO2/N2,matched_pair_f1_5pct,5_papers_per_pair,,0.8421,,29,P=24/28 (85.7%); R=24/29 (82.8%)
+blind_test_summary,CO2/N2,matched_pair_f1_10pct,5_papers_per_pair,,0.8772,,29,P=25/28 (89.3%); R=25/29 (86.2%)
+blind_test_summary,O2/N2,matched_records,5_papers_per_pair,,31.0,,31,matched=31/31; omitted=0; extra_db=4
+blind_test_summary,O2/N2,matched_accuracy,5_papers_per_pair,,0.938,,355,correct=333; wrong=22; miss=0
+blind_test_summary,O2/N2,matched_pair_f1_5pct,5_papers_per_pair,,0.9032,,31,P=28/31 (90.3%); R=28/31 (90.3%)
+blind_test_summary,O2/N2,matched_pair_f1_10pct,5_papers_per_pair,,0.9355,,31,P=29/31 (93.5%); R=29/31 (93.5%)
+blind_test_summary,Pooled,modality_accuracy_all_fields,text,,0.9809,,889,correct=872; wrong=17
+blind_test_summary,Pooled,modality_accuracy_all_fields,table,,0.9918,,122,correct=121; wrong=1
+blind_test_summary,Pooled,modality_accuracy_all_fields,figure,,0.8515,,101,correct=86; wrong=15
+blind_test_summary,Pooled,modality_accuracy_all_fields,derived,,0.9429,,70,correct=66; wrong=4
+blind_test_summary,Pooled,modality_accuracy_performance_fields,table,,0.9906,,106,correct=105; wrong=1
 blind_test_summary,Pooled,modality_accuracy_performance_fields,text,,1.0,,30,correct=30; wrong=0
-blind_test_summary,Pooled,stratum_matched_accuracy,table_text_only,,0.9703,,471,papers=9; correct=457/471
-blind_test_summary,Pooled,stratum_matched_accuracy,figure_only,,0.9099,,222,papers=3; correct=202/222
-blind_test_summary,Pooled,stratum_matched_accuracy,mixed_fig_tt,,0.9535,,473,papers=3; correct=451/473
-blind_test_summary,Pooled,field_matched_accuracy,material_class,,0.8762,,105,correct=92; wrong=13; miss=0
-blind_test_summary,Pooled,field_matched_accuracy,material_detail,,0.9524,,105,correct=100; wrong=5; miss=0
-blind_test_summary,Pooled,field_matched_accuracy,preparation,,0.9524,,105,correct=100; wrong=5; miss=0
-blind_test_summary,Pooled,field_matched_accuracy,membrane_form,,1.0,,105,correct=105; wrong=0; miss=0
-blind_test_summary,Pooled,field_matched_accuracy,thickness_um,,0.9,,50,correct=45; wrong=0; miss=5
-blind_test_summary,Pooled,field_matched_accuracy,gas_test_type,,1.0,,105,correct=105; wrong=0; miss=0
-blind_test_summary,Pooled,field_matched_accuracy,selectivity_type,,1.0,,105,correct=105; wrong=0; miss=0
-blind_test_summary,Pooled,field_matched_accuracy,temperature,,1.0,,71,correct=71; wrong=0; miss=0
-blind_test_summary,Pooled,field_matched_accuracy,pressure_bar,,0.97,,100,correct=97; wrong=2; miss=1
-blind_test_summary,Pooled,field_matched_accuracy,p_fast,,0.9429,,105,correct=99; wrong=5; miss=1
-blind_test_summary,Pooled,field_matched_accuracy,p_slow,,0.8857,,105,correct=93; wrong=11; miss=1
-blind_test_summary,Pooled,field_matched_accuracy,alpha,,0.9333,,105,correct=98; wrong=7; miss=0
-blind_test_summary,Pooled,pair_matched_precision_5pct,all_15_papers,,0.9231,,104,"complete (P_fast, alpha) pairs within +-5%; correct=96/104 non-missing extracted matched pairs"
-blind_test_summary,Pooled,pair_matched_recall_5pct,all_15_papers,,0.9143,,105,"complete (P_fast, alpha) pairs within +-5%; correct=96/105 matched reference pairs"
-blind_test_summary,Pooled,pair_matched_f1_5pct,all_15_papers,,0.9187,,105,"complete (P_fast, alpha) matched-pair F1 within +-5%"
-blind_test_summary,Pooled,pair_matched_precision_10pct,all_15_papers,,0.9519,,104,"complete (P_fast, alpha) pairs within +-10%; correct=99/104 non-missing extracted matched pairs"
-blind_test_summary,Pooled,pair_matched_recall_10pct,all_15_papers,,0.9429,,105,"complete (P_fast, alpha) pairs within +-10%; correct=99/105 matched reference pairs"
-blind_test_summary,Pooled,pair_matched_f1_10pct,all_15_papers,,0.9474,,105,"complete (P_fast, alpha) matched-pair F1 within +-10%"
-blind_test_summary,CO2/CH4,pair_matched_precision_5pct,5_papers_per_pair,,0.9556,,45,correct=43/45 (+-10%: 44/45 = 0.9778)
-blind_test_summary,CO2/CH4,pair_matched_recall_5pct,5_papers_per_pair,,0.9556,,45,correct=43/45 (+-10%: 44/45 = 0.9778)
-blind_test_summary,CO2/CH4,pair_matched_f1_5pct,5_papers_per_pair,,0.9556,,45,CO2/CH4 matched-pair F1 within +-5% (+-10%: 0.9778)
-blind_test_summary,CO2/N2,pair_matched_precision_5pct,5_papers_per_pair,,0.8929,,28,correct=25/28 non-missing extracted (+-10%: 26/28 = 0.9286)
-blind_test_summary,CO2/N2,pair_matched_recall_5pct,5_papers_per_pair,,0.8621,,29,correct=25/29 matched (+-10%: 26/29 = 0.8966)
-blind_test_summary,CO2/N2,pair_matched_f1_5pct,5_papers_per_pair,,0.8772,,29,CO2/N2 matched-pair F1 within +-5% (+-10%: 0.9123)
-blind_test_summary,O2/N2,pair_matched_precision_5pct,5_papers_per_pair,,0.9032,,31,correct=28/31 (+-10%: 29/31 = 0.9355)
-blind_test_summary,O2/N2,pair_matched_recall_5pct,5_papers_per_pair,,0.9032,,31,correct=28/31 (+-10%: 29/31 = 0.9355)
-blind_test_summary,O2/N2,pair_matched_f1_5pct,5_papers_per_pair,,0.9032,,31,O2/N2 matched-pair F1 within +-5% (+-10%: 0.9355)
-blind_test_summary,Pooled,pair_matched_f1_5pct_stratum,table_text_only,,0.9756,,41,"papers=9; P=0.9756, R=0.9756 (40/41; +-10%: 1.0000)"
-blind_test_summary,Pooled,pair_matched_f1_5pct_stratum,mixed_fig_tt,,0.8941,,43,"papers=3; P=0.9048 (38/42), R=0.8837 (38/43; +-10% F1: 0.9176)"
-blind_test_summary,Pooled,pair_matched_f1_5pct_stratum,figure_only,,0.8571,,21,"papers=3; P=0.8571, R=0.8571 (18/21; +-10%: 0.9048)"
+blind_test_summary,Pooled,modality_accuracy_performance_fields,derived,,0.9429,,70,correct=66; wrong=4
+blind_test_summary,Pooled,modality_accuracy_performance_fields,figure,,0.8515,,101,correct=86; wrong=15
+blind_test_summary,Pooled,stratum_matched_accuracy,table_text_only,,0.9775,,489,papers=9; matched=41/41; correct=478/489
+blind_test_summary,Pooled,stratum_matched_accuracy,mixed_fig_tt,,0.97,,467,papers=3; matched=43/57; correct=453/467
+blind_test_summary,Pooled,stratum_matched_accuracy,figure_only,,0.9145,,234,papers=3; matched=21/39; correct=214/234
+blind_test_summary,Pooled,field_matched_accuracy,material_class,,0.8762,,105,correct=92; wrong=13; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,material_detail,,0.9905,,105,correct=104; wrong=1; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,preparation,,0.9905,,105,correct=104; wrong=1; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,membrane_form,,1.0,,105,correct=105; wrong=0; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,thickness_um,,0.9,,50,correct=45; wrong=0; miss=5; extra_gaa=1
+blind_test_summary,Pooled,field_matched_accuracy,gas_test_type,,1.0,,105,correct=105; wrong=0; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,selectivity_type,,1.0,,105,correct=105; wrong=0; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,temperature,,1.0,,96,correct=96; wrong=0; miss=0; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,pressure_bar,,0.9714,,105,correct=102; wrong=2; miss=1; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,p_fast,,0.9429,,105,correct=99; wrong=5; miss=1; extra_gaa=0
+blind_test_summary,Pooled,field_matched_accuracy,p_slow,,0.899,,99,correct=89; wrong=9; miss=1; extra_gaa=6
+blind_test_summary,Pooled,field_matched_accuracy,alpha,,0.9429,,105,correct=99; wrong=6; miss=0; extra_gaa=0
+blind_test_summary,Pooled,same_measurement_printed_vs_digitized,B02_B04_overlap,,1.0,,4,4/4 values (B02 Pebax 12 bar CO2/CH4/alpha; B04 MOC-1-4F-30.77% DMF CO2) within +/-1.6% of printed prose; MdARE=0.57%
 quota_saturation_67_queries,Pooled,crossref_api_call_saturation_rate,1980-2026_16yr_slices,,0.9453,,201,saturated=190/201; n_queries=67
 quota_saturation_67_queries,CO2/CH4,crossref_api_call_saturation_rate,1980-2026_16yr_slices,,0.9815,,54,queries=18; cap=120; saturated=53/54; median_raw_hits=364594
 quota_saturation_67_queries,CO2/CH4,crossref_cumulative_unique_dois,all_queries_combined,,3376.0,,18,pct_50q_final=59.57; pct_75q_final=83.29
@@ -310,3 +312,6 @@ missed_landmark_scenario_A_plus_Masuda1983,O2/N2,pure_polymer_2026_neat_single_f
 missed_landmark_scenario_A_plus_Masuda1983,O2/N2,pure_polymer_2026_incl_tr_fixed_ratio_R08_vs_A,2026,2.738537,2.738537,0.0,1,Incremental shift adding Masuda 1983 PTMSP on top of Scenario A
 missed_landmark_scenario_A_plus_Masuda1983,O2/N2,milestones_all_material_fixed_ratio_R08_vs_A,<=2008,3.457847,3.457847,0.0,878,Incremental fixed-slope shift adding Masuda 1983 PTMSP on top of Scenario A
 missed_landmark_scenario_A_plus_Masuda1983,O2/N2,milestones_pure_polymer_excl_tr_fixed_ratio_R08_vs_A,<=2008,1.096238,1.096238,0.0,522,Incremental fixed-slope shift adding Masuda 1983 PTMSP on top of Scenario A
+residual_table_cited_sensitivity,CO2/CH4,all_material_2026_fixed_ratio_R08,drop_4_cited_rows_B01_B03,10.593883,10.593883,0.0,6283,"Dropped m_1947 (B01), m_13689/m_13693/m_13697 (B03); 0/20 frontier pts changed"
+residual_table_cited_sensitivity,CO2/N2,all_material_2026_fixed_ratio_R08,drop_1_cited_row_B08,5.024809,5.024809,0.0,3569,Dropped m_938 (B08); 0/14 frontier pts changed
+residual_table_cited_sensitivity,O2/N2,all_material_2026_fixed_ratio_R08,drop_4_cited_rows_B15,3.457847,3.457847,0.0,2300,Dropped m_3970-m_3973 (B15); 0/15 frontier pts changed
