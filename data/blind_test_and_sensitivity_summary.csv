@@ -2,9 +2,6 @@ analysis_module,scope_or_separation,metric_or_cohort,period_or_stratum,baseline_
 blind_test_summary,Pooled,matched_records,all_15_papers,,104.0,,137,matched=104/137; omitted=33; extra_db=32; excluded_touched_dois=87
 blind_test_summary,Pooled,omitted_truth_records,all_15_papers,,33.0,,137,"B02=18, B04=12, B09=2 unextracted plot-series + B11=1 Table II Meas. 1; itemized in blind_test_15papers_item_audit.csv"
 blind_test_summary,Pooled,extra_db_records,all_15_papers,,32.0,,32,"B01=1, B03=5, B08=12, B09=9, B11=1, B15=4 unmatched DB rows; itemized in blind_test_15papers_item_audit.csv"
-blind_test_summary,Pooled,record_match_coverage,all_15_papers,,0.7591,,137,104/137 primary-PDF reference records matched
-blind_test_summary,Pooled,all_reference_pair_pass_5pct,all_15_papers,,0.708,,137,97/137 primary-PDF reference records with both Pfast and alpha within +/-5%
-blind_test_summary,Pooled,all_reference_pair_pass_10pct,all_15_papers,,0.7153,,137,98/137 primary-PDF reference records with both Pfast and alpha within +/-10%
 blind_test_summary,Pooled,matched_accuracy,all_15_papers,,0.9652,,1179,correct=1138; wrong=33; miss=8; extra_gaa_fields=7
 blind_test_summary,Pooled,matched_precision_non_missing,all_15_papers,,0.9718,,1171,Non-missing matched fields
 blind_test_summary,Pooled,matched_missing_rate,all_15_papers,,0.0068,,1179,missing=8/1179
