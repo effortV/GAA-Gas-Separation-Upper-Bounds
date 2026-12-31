@@ -45,14 +45,14 @@ O2/N2,sample_size_equalized_era,era_2011-2018_max_ratio_R08,2.6182,1.8004,3.039,
 O2/N2,sample_size_equalized_era,era_2019-2026_max_ratio_R08,2.933,2.2548,2.933,Equalized m=44 pubs/era (avail=89)
 O2/N2,leave_one_publication_out,reduction_2026_pct,12.11,,,Median across periods=26.9%; runner-up=5 wt % CHA/PTMSP (333 K)
 CO2/CH4,anchor_error_propagation,CAU-10pydc_joint_pm5pct_ratio_R08,10.5939,9.8702,11.3314,Joint +-5% precision range (MC 95% CI 9.49x-11.72x)
-CO2/N2,anchor_error_propagation,TFM-800_reported_1SD_ratio_R08,5.0248,4.0174,6.0862,"Reported P=14297+-1894, alpha=71.8+-11.5 (alpha-only 1SD 4.22x-5.83x; MC 95% CI 3.40x-6.68x)"
-O2/N2,anchor_error_propagation,PIZ2_reported_pm10pct_ratio_R08,3.4578,3.0547,3.8682,Reported +-10% permeability precision (P-only 3.39x-3.52x; indep MC 95% CI 2.53x-4.62x)
+CO2/N2,anchor_error_propagation,TFM-800_reported_1SD_ratio_R08,5.0248,4.0174,6.0862,"Reported P=14297+-1894, alpha=71.8+-11.5 (alpha-only 1SD 4.22x-5.83x; single-anchor MC 95% CI 3.40x-6.68x; re-anchored corpus envelope floor 4.82x via 10.1016/j.memsci.2024.123453 -> [4.82x, 6.68x])"
+O2/N2,anchor_error_propagation,PIZ2_reported_pm10pct_ratio_R08,3.4578,3.0547,3.8682,Reported +-10% permeability precision across three repeat measurements per film (P-only 3.39x-3.52x; indep MC 95% CI 2.53x-4.62x)
 O2/N2,sensitivity_O2N2_scenarios,scenario_2B_1_PRIMARY_PIZ2_2006,3.4578,,,"N=2304, front=15, anchor=PIZ2 (9.1 wt% ZSM-5) (2006), P=431, alpha=14.4, free_n=0.2210, free_a1000=11.96"
 O2/N2,sensitivity_O2N2_scenarios,scenario_2A_accept_Wu2016_CM6_650,5.3243,,,"N=2316, front=11, anchor=CM-6-650 (2016), P=190.9, alpha=25.6, free_n=0.2268, free_a1000=17.58"
 O2/N2,sensitivity_O2N2_scenarios,scenario_2B_2_include_Gao2024_CeO2,3.5306,,,"N=2310, front=17, anchor=CM/CeO2-0.2 % (30 °C, 0.02 MPa, pure gas) (2023), P=240.3, alpha=16.3, free_n=0.2206, free_a1000=11.96"
 O2/N2,sensitivity_O2N2_scenarios,scenario_2B_3_no_Liu2006_rescue,3.039,,,"N=2299, front=17, anchor=5 wt % CHA/PTMSP (333 K) (2016), P=4308, alpha=8.43, free_n=0.2260, free_a1000=11.73"
 O2/N2,sensitivity_O2N2_scenarios,scenario_2B_3_ambient_only,2.933,,,"N=2181, front=26, anchor=CMS-800 (mixed gas 50/50 O2/N2, 35 °C, 2 bar) (2025), P=70.8, alpha=16.8, free_n=0.2332, free_a1000=9.06"
 CO2/CH4,sensitivity_CO2CH4_scope,primary_alpha_le_500_equimolar,10.5939,,,"N=6287, front=20, anchor=CAU-10pydc (mixed gas, equimolar, 298 K) (2026), P=2847, alpha=185.2, free_n=0.4563, free_a1000=298.55"
-CO2/CH4,sensitivity_CO2CH4_scope,cau10pydc_90pct_CO2_fig3i_old_2800_200,11.3679,,,"N=6288, front=20, anchor=CAU-10pydc (mixed gas, 90% CO2, 298 K) (2026), P=2800, alpha=200, free_n=0.4539, free_a1000=319.17"
+CO2/CH4,sensitivity_CO2CH4_scope,cau10pydc_90pct_CO2_fig3i_calibrated_2340_219,11.6285,,,"N=6288, front=19, anchor=CAU-10pydc (mixed gas, 90% CO2, 298 K) (2026), pixel-calibrated Fig. 3i P~2340, alpha~219, free_n=0.4530, free_a1000=321.88 (earlier rough read 2800/200 gave 11.37x)"
 CO2/CH4,sensitivity_CO2CH4_scope,uncapped_alpha_gt_500_pure_table_only,15.6581,,,"N=6295, front=20, anchor=CMS-1000 (aged 250 days) (2019), P=22, alpha=1732, free_n=0.6537, free_a1000=367.03"
 CO2/CH4,sensitivity_CO2CH4_scope,uncapped_alpha_gt_500_incl_ZhangKoros2017,35.1566,,,"N=6298, front=19, anchor=CMS-900 (pure gas, 35 °C, 100 psia) (2017), P=26, alpha=3650, free_n=0.7212, free_a1000=393.88"

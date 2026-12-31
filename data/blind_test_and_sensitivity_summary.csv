@@ -27,9 +27,27 @@ blind_test_summary,Pooled,field_matched_accuracy,pressure_bar,,0.97,,100,correct
 blind_test_summary,Pooled,field_matched_accuracy,p_fast,,0.9429,,105,correct=99; wrong=5; miss=1
 blind_test_summary,Pooled,field_matched_accuracy,p_slow,,0.8857,,105,correct=93; wrong=11; miss=1
 blind_test_summary,Pooled,field_matched_accuracy,alpha,,0.9333,,105,correct=98; wrong=7; miss=0
+blind_test_summary,Pooled,pair_matched_precision_5pct,all_15_papers,,0.9231,,104,"complete (P_fast, alpha) pairs within +-5%; correct=96/104 non-missing extracted matched pairs"
+blind_test_summary,Pooled,pair_matched_recall_5pct,all_15_papers,,0.9143,,105,"complete (P_fast, alpha) pairs within +-5%; correct=96/105 matched reference pairs"
+blind_test_summary,Pooled,pair_matched_f1_5pct,all_15_papers,,0.9187,,105,"complete (P_fast, alpha) matched-pair F1 within +-5%"
+blind_test_summary,Pooled,pair_matched_precision_10pct,all_15_papers,,0.9519,,104,"complete (P_fast, alpha) pairs within +-10%; correct=99/104 non-missing extracted matched pairs"
+blind_test_summary,Pooled,pair_matched_recall_10pct,all_15_papers,,0.9429,,105,"complete (P_fast, alpha) pairs within +-10%; correct=99/105 matched reference pairs"
+blind_test_summary,Pooled,pair_matched_f1_10pct,all_15_papers,,0.9474,,105,"complete (P_fast, alpha) matched-pair F1 within +-10%"
+blind_test_summary,CO2/CH4,pair_matched_precision_5pct,5_papers_per_pair,,0.9556,,45,correct=43/45 (+-10%: 44/45 = 0.9778)
+blind_test_summary,CO2/CH4,pair_matched_recall_5pct,5_papers_per_pair,,0.9556,,45,correct=43/45 (+-10%: 44/45 = 0.9778)
+blind_test_summary,CO2/CH4,pair_matched_f1_5pct,5_papers_per_pair,,0.9556,,45,CO2/CH4 matched-pair F1 within +-5% (+-10%: 0.9778)
+blind_test_summary,CO2/N2,pair_matched_precision_5pct,5_papers_per_pair,,0.8929,,28,correct=25/28 non-missing extracted (+-10%: 26/28 = 0.9286)
+blind_test_summary,CO2/N2,pair_matched_recall_5pct,5_papers_per_pair,,0.8621,,29,correct=25/29 matched (+-10%: 26/29 = 0.8966)
+blind_test_summary,CO2/N2,pair_matched_f1_5pct,5_papers_per_pair,,0.8772,,29,CO2/N2 matched-pair F1 within +-5% (+-10%: 0.9123)
+blind_test_summary,O2/N2,pair_matched_precision_5pct,5_papers_per_pair,,0.9032,,31,correct=28/31 (+-10%: 29/31 = 0.9355)
+blind_test_summary,O2/N2,pair_matched_recall_5pct,5_papers_per_pair,,0.9032,,31,correct=28/31 (+-10%: 29/31 = 0.9355)
+blind_test_summary,O2/N2,pair_matched_f1_5pct,5_papers_per_pair,,0.9032,,31,O2/N2 matched-pair F1 within +-5% (+-10%: 0.9355)
+blind_test_summary,Pooled,pair_matched_f1_5pct_stratum,table_text_only,,0.9756,,41,"papers=9; P=0.9756, R=0.9756 (40/41; +-10%: 1.0000)"
+blind_test_summary,Pooled,pair_matched_f1_5pct_stratum,mixed_fig_tt,,0.8941,,43,"papers=3; P=0.9048 (38/42), R=0.8837 (38/43; +-10% F1: 0.9176)"
+blind_test_summary,Pooled,pair_matched_f1_5pct_stratum,figure_only,,0.8571,,21,"papers=3; P=0.8571, R=0.8571 (18/21; +-10%: 0.9048)"
 quota_saturation_67_queries,Pooled,crossref_api_call_saturation_rate,1980-2026_16yr_slices,,0.9453,,201,saturated=190/201; n_queries=67
 quota_saturation_67_queries,CO2/CH4,crossref_api_call_saturation_rate,1980-2026_16yr_slices,,0.9815,,54,queries=18; cap=120; saturated=53/54; median_raw_hits=364594
-quota_saturation_67_queries,CO2/CH4,crossref_cumulative_unique_dois,all_queries_combined,,3376,,18,pct_50q_final=59.57; pct_75q_final=83.29
+quota_saturation_67_queries,CO2/CH4,crossref_cumulative_unique_dois,all_queries_combined,,3376.0,,18,pct_50q_final=59.57; pct_75q_final=83.29
 quota_saturation_67_queries,CO2/CH4,crossref_mean_queries_per_retrieved_doi,all_retrieved,,1.884,,3376,pct_in_ge2_queries=34.98
 quota_saturation_67_queries,CO2/CH4,crossref_pct_retrieved_dois_in_ge2_queries,all_retrieved,,34.98,,1181,out_of=3376
 quota_saturation_67_queries,CO2/CH4,curated_eligible_pct_in_ge2_queries,crossref_top_hits,,64.97,,157,mean_queries_among_hit=3.102; total_curated_dois=523
@@ -38,7 +56,7 @@ quota_saturation_67_queries,CO2/CH4,lit_candidates_pct_multi_source,crossref_ope
 quota_saturation_67_queries,CO2/CH4,openalex_sessions_ge3_pages_or_cap_pct,worker_log_trace,,46.61,,221,hits=103/221
 quota_saturation_67_queries,CO2/CH4,semantic_scholar_429_rate_limit_pct,worker_log_trace,,62.21,,471,s2_429=293/471
 quota_saturation_67_queries,CO2/N2,crossref_api_call_saturation_rate,1980-2026_16yr_slices,,0.931,,87,queries=29; cap=120; saturated=81/87; median_raw_hits=365680
-quota_saturation_67_queries,CO2/N2,crossref_cumulative_unique_dois,all_queries_combined,,4053,,29,pct_50q_final=73.65; pct_75q_final=87.05
+quota_saturation_67_queries,CO2/N2,crossref_cumulative_unique_dois,all_queries_combined,,4053.0,,29,pct_50q_final=73.65; pct_75q_final=87.05
 quota_saturation_67_queries,CO2/N2,crossref_mean_queries_per_retrieved_doi,all_retrieved,,2.395,,4053,pct_in_ge2_queries=40.93
 quota_saturation_67_queries,CO2/N2,crossref_pct_retrieved_dois_in_ge2_queries,all_retrieved,,40.93,,1659,out_of=4053
 quota_saturation_67_queries,CO2/N2,curated_eligible_pct_in_ge2_queries,crossref_top_hits,,64.29,,98,mean_queries_among_hit=4.531; total_curated_dois=345
@@ -47,7 +65,7 @@ quota_saturation_67_queries,CO2/N2,lit_candidates_pct_multi_source,crossref_open
 quota_saturation_67_queries,CO2/N2,openalex_sessions_ge3_pages_or_cap_pct,worker_log_trace,,44.4,,259,hits=115/259
 quota_saturation_67_queries,CO2/N2,semantic_scholar_429_rate_limit_pct,worker_log_trace,,35.32,,487,s2_429=172/487
 quota_saturation_67_queries,O2/N2,crossref_api_call_saturation_rate,1980-2026_16yr_slices,,0.9333,,60,queries=20; cap=200; saturated=56/60; median_raw_hits=357833
-quota_saturation_67_queries,O2/N2,crossref_cumulative_unique_dois,all_queries_combined,,6323,,20,pct_50q_final=57.95; pct_75q_final=83.5
+quota_saturation_67_queries,O2/N2,crossref_cumulative_unique_dois,all_queries_combined,,6323.0,,20,pct_50q_final=57.95; pct_75q_final=83.5
 quota_saturation_67_queries,O2/N2,crossref_mean_queries_per_retrieved_doi,all_retrieved,,1.77,,6323,pct_in_ge2_queries=34.22
 quota_saturation_67_queries,O2/N2,crossref_pct_retrieved_dois_in_ge2_queries,all_retrieved,,34.22,,2164,out_of=6323
 quota_saturation_67_queries,O2/N2,curated_eligible_pct_in_ge2_queries,crossref_top_hits,,45.19,,135,mean_queries_among_hit=2.504; total_curated_dois=312

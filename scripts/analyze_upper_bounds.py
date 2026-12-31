@@ -447,6 +447,13 @@ def verify_blind_test_and_sensitivity(df_bts: pd.DataFrame, df_obs: pd.DataFrame
     assert int(strat_acc["n_items"].sum()) == 1166
     mod_all = bt[bt["metric_or_cohort"] == "modality_accuracy_all_fields"]
     assert int(mod_all["n_items"].sum()) == 1158
+    p_prec = bt[(bt["scope_or_separation"] == "Pooled") & (bt["metric_or_cohort"] == "pair_matched_precision_5pct")].iloc[0]
+    p_rec = bt[(bt["scope_or_separation"] == "Pooled") & (bt["metric_or_cohort"] == "pair_matched_recall_5pct")].iloc[0]
+    p_f1 = bt[(bt["scope_or_separation"] == "Pooled") & (bt["metric_or_cohort"] == "pair_matched_f1_5pct")].iloc[0]
+    assert int(p_prec["n_items"]) == 104 and int(p_rec["n_items"]) == 105
+    assert_close(float(p_prec["adjusted_or_measured_value"]), 96.0 / 104.0, "blind pair matched precision", rtol=5e-4)
+    assert_close(float(p_rec["adjusted_or_measured_value"]), 96.0 / 105.0, "blind pair matched recall", rtol=5e-4)
+    assert_close(float(p_f1["adjusted_or_measured_value"]), 2.0 * (96.0 / 104.0) * (96.0 / 105.0) / ((96.0 / 104.0) + (96.0 / 105.0)), "blind pair matched F1", rtol=5e-4)
 
     # 2. 67-query quota saturation consistency
     qs = df_bts[df_bts["analysis_module"] == "quota_saturation_67_queries"]
@@ -575,8 +582,9 @@ def main() -> int:
     bt_pool = df_bts[(df_bts["analysis_module"] == "blind_test_summary") & (df_bts["scope_or_separation"] == "Pooled")]
     macc_val = float(bt_pool.loc[bt_pool["metric_or_cohort"] == "matched_accuracy", "adjusted_or_measured_value"].iloc[0])
     prec_val = float(bt_pool.loc[bt_pool["metric_or_cohort"] == "matched_precision_non_missing", "adjusted_or_measured_value"].iloc[0])
+    pf1_val = float(bt_pool.loc[bt_pool["metric_or_cohort"] == "pair_matched_f1_5pct", "adjusted_or_measured_value"].iloc[0])
     q_sat = float(df_bts[(df_bts["analysis_module"] == "quota_saturation_67_queries") & (df_bts["scope_or_separation"] == "Pooled")].iloc[0]["adjusted_or_measured_value"])
-    print(f"  Zero-contact blind test (15 papers, 105 matched records, 1,166 compared fields): matched_acc={macc_val:.4f}, non_missing_prec={prec_val:.4f}")
+    print(f"  Zero-contact blind test (15 papers, 105 matched records, 1,166 compared fields): matched_acc={macc_val:.4f}, non_missing_prec={prec_val:.4f}, complete-pair F1(+-5%)={pf1_val:.4f}")
     print(f"  67-query Crossref audit (201 16-yr calls): saturation_rate={q_sat:.4f}")
     print("  2007-2019 missed-landmark injection (+133 obs across 2026 & historical milestones): baseline & delta_pct parity verified (0.00% shift on 2026 cross-material fixed bounds)")
 
