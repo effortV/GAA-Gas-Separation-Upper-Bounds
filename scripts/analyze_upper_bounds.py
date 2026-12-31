@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Post-extraction upper-bound fitting and benchmark verification script.
 
-Reads the processed frontier and summary tables in ../data/ to:
+Reads the anonymized observation-level and paired tables plus summary benchmarks in ../data/ to:
 1. Verify Pareto non-dominance of the <=2008 polymer validation and 2026 frontiers.
-2. Recompute fixed-slope (beta = max(alpha * P^n)) and free-slope log-log OLS bounds.
-3. Cross-check selectivity at 1,000 Barrer against Robeson (2008), Swaidan et al. (2015),
-   and Comesana-Gandara et al. (2019), as well as the tabulated summary CSVs.
-4. Optionally generate a three-panel log-log verification figure (--plot).
+2. Recompute all 58 cumulative fixed-slope and free-slope milestone bounds from anonymized_eligible_observations_12161.csv.
+3. Recompute all 2026 pure-gas homogeneous polymer sub-cohorts (all, ambient 15-45 C, neat, incl. TR) and <=2008 baselines.
+4. Recompute B=2,000 DOI-cluster bootstrap CIs (seed=2026), full-corpus & Pareto quantile bounds,
+   sample-size-equalized era bootstrap (seed=2127), leave-one-publication-out (LOPO) sensitivity,
+   and multimodal ablation (excluding figure-derived records).
+5. Recompute paired pure-gas vs. mixed-gas medians, IQRs, and Wilcoxon signed-rank p-values from anonymized_paired_pure_vs_mixed_478.csv.
+6. Optionally generate a three-panel log-log verification figure (--plot).
 """
 
 from __future__ import annotations
@@ -17,6 +20,7 @@ import sys
 
 import numpy as np
 import pandas as pd
+from scipy.stats import wilcoxon
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -54,12 +58,31 @@ def is_pareto_frontier(df: pd.DataFrame) -> bool:
     a = df["alpha"].to_numpy(dtype=float)
     order = np.argsort(p)
     p, a = p[order], a[order]
-    # Along increasing P, non-dominated points must have non-increasing alpha
     for i in range(len(p)):
         dominated = (p >= p[i]) & (a >= a[i]) & ((p > p[i]) | (a > a[i]))
         if np.any(dominated):
             return False
     return True
+
+
+def pareto_indices_arrays(p: np.ndarray, a: np.ndarray) -> np.ndarray:
+    """Return indices of strictly non-dominated Pareto frontier sorted by increasing P."""
+    order = np.lexsort((-a, -p))
+    a_sorted = a[order]
+    cummax = np.maximum.accumulate(a_sorted)
+    keep = np.empty(len(a_sorted), dtype=bool)
+    keep[0] = True
+    keep[1:] = cummax[1:] > cummax[:-1] + 1e-12
+    fr_idx = order[keep]
+    return fr_idx[np.argsort(p[fr_idx])]
+
+
+def compute_pareto_df(df: pd.DataFrame) -> pd.DataFrame:
+    """Extract strictly non-dominated Pareto frontier sorted by increasing p_fast_barrer."""
+    p = df["p_fast_barrer"].to_numpy(dtype=float)
+    a = df["alpha"].to_numpy(dtype=float)
+    idx = pareto_indices_arrays(p, a)
+    return df.iloc[idx].reset_index(drop=True)
 
 
 def fit_fixed_slope(df: pd.DataFrame, sep: str) -> dict:
@@ -71,16 +94,19 @@ def fit_fixed_slope(df: pd.DataFrame, sep: str) -> dict:
     idx = int(np.argmax(betas))
     beta = float(betas[idx])
     a1000 = beta * (1000.0 ** (-n_r))
-    return {
+    out = {
         "n": n_r,
         "beta": beta,
         "a1000": a1000,
         "ratio_r08": beta / beta_r,
         "a1000_r08": a1000_r,
-        "anchor_specimen": str(df.iloc[idx]["specimen"]),
         "anchor_year": int(df.iloc[idx]["year"]),
-        "anchor_doi": str(df.iloc[idx]["doi"]),
     }
+    if "specimen" in df.columns:
+        out["anchor_specimen"] = str(df.iloc[idx]["specimen"])
+    if "doi" in df.columns:
+        out["anchor_doi"] = str(df.iloc[idx]["doi"])
+    return out
 
 
 def fit_free_slope(df: pd.DataFrame, sep: str) -> dict:
@@ -96,7 +122,7 @@ def fit_free_slope(df: pd.DataFrame, sep: str) -> dict:
     idx = int(np.argmax(betas))
     beta = float(betas[idx])
     a1000 = beta * (1000.0 ** (-n))
-    return {
+    out = {
         "n_points": len(df),
         "n": n,
         "beta": beta,
@@ -105,13 +131,249 @@ def fit_free_slope(df: pd.DataFrame, sep: str) -> dict:
         "rel_dev_r08_pct": 100.0 * (a1000 / a1000_r - 1.0),
         "p_min": float(p.min()),
         "p_max": float(p.max()),
-        "anchor_specimen": str(df.iloc[idx]["specimen"]),
     }
+    if "specimen" in df.columns:
+        out["anchor_specimen"] = str(df.iloc[idx]["specimen"])
+    return out
 
 
-def assert_close(actual: float, expected: float, label: str, rtol: float = 1e-4) -> None:
-    if not np.isclose(actual, expected, rtol=rtol, atol=1e-6):
+def assert_close(actual: float, expected: float, label: str, rtol: float = 1e-4, atol: float = 1e-6) -> None:
+    if not np.isclose(actual, expected, rtol=rtol, atol=atol):
         raise AssertionError(f"Mismatch for {label}: computed={actual:.6g}, table={expected:.6g}")
+
+
+def verify_milestones_from_obs(df_obs: pd.DataFrame, df_ms: pd.DataFrame) -> None:
+    """Recompute all 58 fixed- and free-slope milestone rows from anonymized_eligible_observations_12161.csv."""
+    for _, row in df_ms.iterrows():
+        sep = row["separation"]
+        cutoff = int(str(row["cutoff"]).replace("<=", ""))
+        sub = df_obs[(df_obs["separation"] == sep) & (df_obs["year"] <= cutoff)]
+        assert len(sub) == int(row["n_obs"]), f"{sep} {cutoff} n_obs: {len(sub)} != {row['n_obs']}"
+        if row["fit_type"] == "fixed_slope":
+            fx = fit_fixed_slope(sub, sep)
+            assert_close(fx["beta"], float(row["beta"]), f"{sep} {cutoff} fixed beta")
+            assert_close(fx["a1000"], float(row["alpha_at_1000"]), f"{sep} {cutoff} fixed alpha(1000)")
+            assert_close(fx["ratio_r08"], float(row["ratio_to_r08"]), f"{sep} {cutoff} fixed ratio")
+        else:
+            fr_df = compute_pareto_df(sub)
+            fr = fit_free_slope(fr_df, sep)
+            assert fr["n_points"] == int(row["n_frontier"]), f"{sep} {cutoff} n_fr: {fr['n_points']} != {row['n_frontier']}"
+            assert_close(fr["n"], float(row["slope_n"]), f"{sep} {cutoff} free n")
+            assert_close(fr["beta"], float(row["beta"]), f"{sep} {cutoff} free beta")
+            assert_close(fr["a1000"], float(row["alpha_at_1000"]), f"{sep} {cutoff} free alpha(1000)")
+            assert_close(fr["ratio_r08"], float(row["ratio_to_r08"]), f"{sep} {cutoff} free ratio")
+            assert_close(fr["p_min"], float(row["p_min_barrer"]), f"{sep} {cutoff} free p_min")
+            assert_close(fr["p_max"], float(row["p_max_barrer"]), f"{sep} {cutoff} free p_max")
+
+
+def verify_polymer_benchmarks_from_obs(df_obs: pd.DataFrame, df_poly: pd.DataFrame) -> None:
+    """Recompute <=2008 and 2026 pure-gas polymer sub-cohorts from anonymized_eligible_observations_12161.csv."""
+    expected_2008_step_d = {"CO2/CH4": 463, "CO2/N2": 240, "O2/N2": 511}
+    for sep in SEPARATIONS:
+        sub = df_obs[df_obs["separation"] == sep]
+        c08 = sub[sub["in_2008_polymer_cohort"] == 1]
+        sd08 = sub[sub["in_2008_step_d_cohort"] == 1]
+        assert len(sd08) == expected_2008_step_d[sep], f"{sep} Step D count {len(sd08)} != {expected_2008_step_d[sep]}"
+        ref_08 = df_poly[(df_poly["separation"] == sep) & (df_poly["benchmark_cohort"] == "GAA <=2008 pure-gas homogeneous polymers")].iloc[0]
+        assert len(c08) == int(ref_08["n_obs"]), f"{sep} 2008 n_obs {len(c08)} != {ref_08['n_obs']}"
+        fr08 = fit_free_slope(compute_pareto_df(c08), sep)
+        assert fr08["n_points"] == int(ref_08["n_frontier"])
+        assert_close(fr08["n"], float(ref_08["free_slope_n"]), f"{sep} 2008 poly free_n")
+        assert_close(fr08["a1000"], float(ref_08["free_alpha_at_1000"]), f"{sep} 2008 poly free_a1000")
+
+        cohort_masks = [
+            ("GAA 2026 pure-gas homogeneous polymers (all)", sub["in_2026_pure_polymer_cohort"] == 1),
+            ("GAA 2026 pure-gas neat single polymers", sub["is_neat_single_polymer"] == 1),
+            ("GAA 2026 pure-gas polymers incl. TR", (sub["in_2026_pure_polymer_cohort"] == 1) | (sub["is_tr_polymer"] == 1)),
+        ]
+        if sep == "O2/N2":
+            cohort_masks.append(
+                (
+                    "GAA 2026 pure-gas homogeneous polymers (ambient 15-45 C)",
+                    (sub["in_2026_pure_polymer_cohort"] == 1) & (sub["is_ambient_15_45c"] == 1),
+                )
+            )
+        for label, mask in cohort_masks:
+            cdf = sub[mask]
+            ref = df_poly[(df_poly["separation"] == sep) & (df_poly["benchmark_cohort"] == label)].iloc[0]
+            assert len(cdf) == int(ref["n_obs"]), f"{sep} {label} n_obs: {len(cdf)} != {ref['n_obs']}"
+            fx = fit_fixed_slope(cdf, sep)
+            fr = fit_free_slope(compute_pareto_df(cdf), sep)
+            _, _, a_post = bound_params(POST_2008_POLYMER[sep]["k"], POST_2008_POLYMER[sep]["m"])
+            assert fr["n_points"] == int(ref["n_frontier"]), f"{sep} {label} n_frontier: {fr['n_points']} != {ref['n_frontier']}"
+            assert_close(fx["a1000"], float(ref["fixed_alpha_at_1000"]), f"{sep} {label} fixed_a1000")
+            assert_close(fx["ratio_r08"], float(ref["ratio_to_r08"]), f"{sep} {label} ratio_r08")
+            assert_close(fx["a1000"] / a_post, float(ref["ratio_to_post2008_polymer"]), f"{sep} {label} ratio_post08")
+            assert_close(fr["n"], float(ref["free_slope_n"]), f"{sep} {label} free_n")
+            assert_close(fr["a1000"], float(ref["free_alpha_at_1000"]), f"{sep} {label} free_a1000")
+
+
+def verify_uncertainty_and_sensitivity_from_obs(df_obs: pd.DataFrame, df_unc: pd.DataFrame) -> None:
+    """Recompute DOI-cluster bootstrap (B=2000, seed=2026), era bootstrap (seed=2127), LOPO, and multimodal ablation."""
+    eras = [
+        ("era_1980-2000_max_ratio_R08", lambda y: y <= 2000),
+        ("era_2001-2010_max_ratio_R08", lambda y: 2001 <= y <= 2010),
+        ("era_2011-2018_max_ratio_R08", lambda y: 2011 <= y <= 2018),
+        ("era_2019-2026_max_ratio_R08", lambda y: 2019 <= y <= 2026),
+    ]
+    expected_nofig = {"CO2/CH4": (2981, -0.93879555), "CO2/N2": (1811, -8.52558891), "O2/N2": (1792, 2.23154012)}
+
+    for sep in SEPARATIONS:
+        sub = df_obs[df_obs["separation"] == sep]
+        n_r, beta_r, _ = bound_params(**ROBESON_2008[sep])
+
+        clusters = sorted(sub["pub_cluster_id"].unique())
+        k_clusters = len(clusters)
+        p_arrs, a_arrs, r_arrs, max_r_arr = [], [], [], np.empty(k_clusters, dtype=float)
+        grouped = sub.groupby("pub_cluster_id")
+        for i, cid in enumerate(clusters):
+            g = grouped.get_group(cid)
+            pv = g["p_fast_barrer"].to_numpy(dtype=float)
+            av = g["alpha"].to_numpy(dtype=float)
+            rv = av * (pv ** n_r) / beta_r
+            p_arrs.append(pv)
+            a_arrs.append(av)
+            r_arrs.append(rv)
+            max_r_arr[i] = float(rv.max())
+
+        rng = np.random.default_rng(2026)
+        b_reps = 2000
+        boot_max = np.empty(b_reps, dtype=float)
+        boot_q99 = np.empty(b_reps, dtype=float)
+        boot_q95 = np.empty(b_reps, dtype=float)
+        boot_q90 = np.empty(b_reps, dtype=float)
+        boot_q85 = np.empty(b_reps, dtype=float)
+        boot_fq95 = np.empty(b_reps, dtype=float)
+        boot_fq90 = np.empty(b_reps, dtype=float)
+        boot_fq85 = np.empty(b_reps, dtype=float)
+        boot_fn = np.empty(b_reps, dtype=float)
+        boot_fa = np.empty(b_reps, dtype=float)
+
+        for b in range(b_reps):
+            idx = rng.integers(0, k_clusters, size=k_clusters)
+            boot_max[b] = float(max_r_arr[idx].max())
+            p_s = np.concatenate([p_arrs[i] for i in idx])
+            a_s = np.concatenate([a_arrs[i] for i in idx])
+            r_s = np.concatenate([r_arrs[i] for i in idx])
+            boot_q99[b], boot_q95[b], boot_q90[b], boot_q85[b] = np.quantile(r_s, [0.99, 0.95, 0.90, 0.85])
+
+            fr_i = pareto_indices_arrays(p_s, a_s)
+            p_fr = p_s[fr_i]
+            a_fr = a_s[fr_i]
+            r_fr = r_s[fr_i]
+            boot_fq95[b], boot_fq90[b], boot_fq85[b] = np.quantile(r_fr, [0.95, 0.90, 0.85])
+            slope, _ = np.polyfit(np.log10(p_fr), np.log10(a_fr), 1)
+            n_b = float(-slope)
+            beta_b = float(np.max(a_fr * (p_fr ** n_b)))
+            boot_fn[b] = n_b
+            boot_fa[b] = beta_b * (1000.0 ** (-n_b))
+
+        p_all = sub["p_fast_barrer"].to_numpy(dtype=float)
+        a_all = sub["alpha"].to_numpy(dtype=float)
+        r_all = a_all * (p_all ** n_r) / beta_r
+        obs_max = float(r_all.max())
+        obs_q99, obs_q95, obs_q90, obs_q85 = np.quantile(r_all, [0.99, 0.95, 0.90, 0.85])
+        fr_all = pareto_indices_arrays(p_all, a_all)
+        obs_fq95, obs_fq90, obs_fq85 = np.quantile(r_all[fr_all], [0.95, 0.90, 0.85])
+        fr_fit = fit_free_slope(sub.iloc[fr_all], sep)
+
+        checks = [
+            ("fixed_strict_max_q1.00_ratio_R08", obs_max, boot_max),
+            ("full_corpus_q0.99_ratio_R08", float(obs_q99), boot_q99),
+            ("full_corpus_q0.95_ratio_R08", float(obs_q95), boot_q95),
+            ("full_corpus_q0.90_ratio_R08", float(obs_q90), boot_q90),
+            ("full_corpus_q0.85_ratio_R08", float(obs_q85), boot_q85),
+            ("pareto_frontier_q0.95_ratio_R08", float(obs_fq95), boot_fq95),
+            ("pareto_frontier_q0.90_ratio_R08", float(obs_fq90), boot_fq90),
+            ("pareto_frontier_q0.85_ratio_R08", float(obs_fq85), boot_fq85),
+            ("free_slope_n", fr_fit["n"], boot_fn),
+            ("free_slope_alpha_at_1000", fr_fit["a1000"], boot_fa),
+        ]
+        for metric, pt, arr in checks:
+            lo, hi = np.quantile(arr, [0.025, 0.975])
+            ref = df_unc[(df_unc["separation"] == sep) & (df_unc["metric"] == metric)].iloc[0]
+            assert_close(pt, float(ref["point_estimate"]), f"{sep} {metric} point_estimate", rtol=5e-4)
+            assert_close(float(lo), float(ref["ci95_low"]), f"{sep} {metric} ci95_low", rtol=5e-4)
+            assert_close(float(hi), float(ref["ci95_high"]), f"{sep} {metric} ci95_high", rtol=5e-4)
+
+        rng_era = np.random.default_rng(2127)
+        era_vals = {}
+        for ek, cond in eras:
+            esub = sub[sub["year"].map(cond)]
+            ekeys = sorted(esub["pub_cluster_id"].unique())
+            eg = esub.groupby("pub_cluster_id")
+            era_vals[ek] = np.array(
+                [float((eg.get_group(k)["alpha"] * (eg.get_group(k)["p_fast_barrer"] ** n_r) / beta_r).max()) for k in ekeys],
+                dtype=float,
+            )
+        m_era = min(len(v) for v in era_vals.values())
+        for ek, _ in eras:
+            arr = era_vals[ek]
+            e_boots = np.array(
+                [float(arr[rng_era.choice(len(arr), size=m_era, replace=False)].max()) for _ in range(b_reps)],
+                dtype=float,
+            )
+            med, lo, hi = np.quantile(e_boots, [0.5, 0.025, 0.975])
+            ref = df_unc[(df_unc["separation"] == sep) & (df_unc["metric"] == ek)].iloc[0]
+            assert_close(float(med), float(ref["point_estimate"]), f"{sep} {ek} median", rtol=5e-4)
+            assert_close(float(lo), float(ref["ci95_low"]), f"{sep} {ek} ci95_low", rtol=5e-4)
+            assert_close(float(hi), float(ref["ci95_high"]), f"{sep} {ek} ci95_high", rtol=5e-4)
+
+        top2 = np.sort(max_r_arr)[::-1]
+        lopo_drop_pct = (top2[0] - top2[1]) / top2[0] * 100.0
+        ref_lopo = df_unc[(df_unc["separation"] == sep) & (df_unc["analysis_group"] == "leave_one_publication_out")].iloc[0]
+        assert_close(float(lopo_drop_pct), float(ref_lopo["point_estimate"]), f"{sep} LOPO drop pct", rtol=1e-4, atol=0.005)
+
+        nofig = sub[sub["is_figure_derived"] == 0]
+        exp_n, exp_shift = expected_nofig[sep]
+        assert len(nofig) == exp_n, f"{sep} nofig count {len(nofig)} != {exp_n}"
+        fx_all = fit_fixed_slope(sub, sep)
+        fx_nofig = fit_fixed_slope(nofig, sep)
+        assert_close(fx_nofig["ratio_r08"], fx_all["ratio_r08"], f"{sep} nofig 2026 fixed shift 0%")
+        fr_nofig = fit_free_slope(compute_pareto_df(nofig), sep)
+        free_shift_pct = (fr_nofig["a1000"] - fr_fit["a1000"]) / fr_fit["a1000"] * 100.0
+        assert_close(free_shift_pct, exp_shift, f"{sep} nofig 2026 free shift pct", rtol=5e-4)
+        if sep == "CO2/CH4":
+            c13_all = fit_fixed_slope(sub[sub["year"] <= 2013], sep)["ratio_r08"]
+            c13_nofig = fit_fixed_slope(nofig[nofig["year"] <= 2013], sep)["ratio_r08"]
+            assert c13_nofig < c13_all * 0.7, "Expected substantial <=2013 CO2/CH4 fixed-slope drop without figures"
+
+
+def verify_paired_wilcoxon_from_obs(df_pairs: pd.DataFrame, df_paired_sum: pd.DataFrame) -> None:
+    """Recompute medians, IQRs, %<1, and Wilcoxon p-values from anonymized_paired_pure_vs_mixed_478.csv."""
+    assert len(df_pairs) == 478 and df_pairs["pub_cluster_id"].nunique() == 198
+    for _, row in df_paired_sum.iterrows():
+        sep = row["separation"]
+        scope = row["scope"]
+        sub = df_pairs[df_pairs["separation"] == sep]
+        if scope != "All paired membranes":
+            sub = sub[sub["material_family"] == scope]
+        assert len(sub) == int(row["n_pairs"]), f"{sep} {scope} n_pairs {len(sub)} != {row['n_pairs']}"
+        assert sub["pub_cluster_id"].nunique() == int(row["n_dois"]), f"{sep} {scope} clusters != {row['n_dois']}"
+
+        for prefix, num_col, den_col in [
+            ("p_ratio", "p_mixed", "p_pure"),
+            ("alpha_ratio", "a_mixed", "a_pure"),
+            ("beta_ratio", "beta_mixed", "beta_pure"),
+        ]:
+            ratios = (sub[num_col] / sub[den_col]).to_numpy(dtype=float)
+            med = float(np.median(ratios))
+            q25, q75 = np.quantile(ratios, [0.25, 0.75])
+            pct_lt1 = float(np.mean(ratios < 1.0) * 100.0)
+            assert_close(med, float(row[f"{prefix}_median"]), f"{sep} {scope} {prefix} median", rtol=5e-4)
+            assert_close(float(q25), float(row[f"{prefix}_iqr_low"]), f"{sep} {scope} {prefix} iqr_low", rtol=5e-4)
+            assert_close(float(q75), float(row[f"{prefix}_iqr_high"]), f"{sep} {scope} {prefix} iqr_high", rtol=5e-4)
+            assert_close(pct_lt1, float(row[f"{prefix}_pct_below_1"]), f"{sep} {scope} {prefix} pct<1", rtol=5e-3, atol=0.02)
+
+            ref_p = row[f"{prefix}_wilcoxon_p"]
+            if pd.notna(ref_p):
+                d = np.log(ratios)
+                nz = d[d != 0]
+                has_ties = len(np.unique(np.abs(nz))) < len(nz)
+                meth = "exact" if (len(nz) <= 25 and np.sum(d == 0) > 0 and not has_ties) else "auto"
+                pval = float(wilcoxon(d, method=meth).pvalue)
+                tol_abs = 5.5e-5 if float(ref_p) >= 1e-3 else 0.0
+                assert_close(pval, float(ref_p), f"{sep} {scope} {prefix} wilcoxon_p", rtol=1e-3, atol=tol_abs)
 
 
 def make_verification_plot(df_2008: pd.DataFrame, df_2026: pd.DataFrame, out_path: Path) -> None:
@@ -154,11 +416,80 @@ def make_verification_plot(df_2008: pd.DataFrame, df_2026: pd.DataFrame, out_pat
     print(f"\nSaved verification plot to {out_path}")
 
 
+
+
+def verify_blind_test_and_sensitivity(df_bts: pd.DataFrame, df_obs: pd.DataFrame, df_ms: pd.DataFrame, df_poly: pd.DataFrame) -> None:
+    """Validate blind-test, 67-query quota saturation, and 2007-2019 missed-landmark sensitivity summaries."""
+    expected_cols = [
+        "analysis_module",
+        "scope_or_separation",
+        "metric_or_cohort",
+        "period_or_stratum",
+        "baseline_value",
+        "adjusted_or_measured_value",
+        "delta_pct",
+        "n_items",
+        "notes",
+    ]
+    assert list(df_bts.columns) == expected_cols, f"Unexpected columns: {list(df_bts.columns)}"
+
+    # 1. Blind-test internal consistency (15 zero-contact papers, 105 matched records, 1,166 compared fields)
+    bt = df_bts[df_bts["analysis_module"] == "blind_test_summary"]
+    pooled_acc = bt[(bt["scope_or_separation"] == "Pooled") & (bt["metric_or_cohort"] == "matched_accuracy")].iloc[0]
+    assert int(pooled_acc["n_items"]) == 1166
+    assert_close(float(pooled_acc["adjusted_or_measured_value"]), 1110.0 / 1166.0, "blind pooled matched accuracy", rtol=5e-4)
+    pooled_prec = bt[(bt["scope_or_separation"] == "Pooled") & (bt["metric_or_cohort"] == "matched_precision_non_missing")].iloc[0]
+    assert int(pooled_prec["n_items"]) == 1158
+    assert_close(float(pooled_prec["adjusted_or_measured_value"]), 1110.0 / 1158.0, "blind pooled non-missing precision", rtol=5e-4)
+    pair_acc = bt[(bt["scope_or_separation"].isin(SEPARATIONS)) & (bt["metric_or_cohort"] == "matched_accuracy")]
+    assert int(pair_acc["n_items"].sum()) == 1166
+    strat_acc = bt[bt["metric_or_cohort"] == "stratum_matched_accuracy"]
+    assert int(strat_acc["n_items"].sum()) == 1166
+    mod_all = bt[bt["metric_or_cohort"] == "modality_accuracy_all_fields"]
+    assert int(mod_all["n_items"].sum()) == 1158
+
+    # 2. 67-query quota saturation consistency
+    qs = df_bts[df_bts["analysis_module"] == "quota_saturation_67_queries"]
+    q_pool = qs[(qs["scope_or_separation"] == "Pooled") & (qs["metric_or_cohort"] == "crossref_api_call_saturation_rate")].iloc[0]
+    assert int(q_pool["n_items"]) == 201
+    assert_close(float(q_pool["adjusted_or_measured_value"]), 190.0 / 201.0, "quota pooled saturation", rtol=5e-4)
+    q_sep = qs[(qs["scope_or_separation"].isin(SEPARATIONS)) & (qs["metric_or_cohort"] == "crossref_api_call_saturation_rate")]
+    assert int(q_sep["n_items"].sum()) == 201
+    q_dois = qs[(qs["scope_or_separation"].isin(SEPARATIONS)) & (qs["metric_or_cohort"] == "crossref_cumulative_unique_dois")]
+    assert int(q_dois["n_items"].sum()) == 67
+
+    # 3. Missed-landmark sensitivity baseline parity & delta_pct consistency
+    for mod in (
+        "missed_landmark_scenario_A_2007_2018_omitted",
+        "missed_landmark_scenario_B_full_2007_2019_with_Comesana2019_cross_pair",
+    ):
+        sub_m = df_bts[df_bts["analysis_module"] == mod]
+        assert len(sub_m) == 102, f"{mod} expected 102 rows, got {len(sub_m)}"
+        for _, r in sub_m.iterrows():
+            b0 = float(r["baseline_value"])
+            a0 = float(r["adjusted_or_measured_value"])
+            dp = float(r["delta_pct"])
+            assert_close((a0 - b0) / b0 * 100.0, dp, f"{mod} {r['scope_or_separation']} {r['metric_or_cohort']} {r['period_or_stratum']} delta_pct", rtol=1e-3, atol=2e-4)
+
+        for sep in SEPARATIONS:
+            obs_sep = df_obs[df_obs["separation"] == sep]
+            fx_all = fit_fixed_slope(obs_sep, sep)
+            fr_all = fit_free_slope(compute_pareto_df(obs_sep), sep)
+            r_fx = sub_m[(sub_m["scope_or_separation"] == sep) & (sub_m["metric_or_cohort"] == "all_material_2026_fixed_ratio_R08")].iloc[0]
+            r_fr = sub_m[(sub_m["scope_or_separation"] == sep) & (sub_m["metric_or_cohort"] == "all_material_2026_free_alpha_at_1000")].iloc[0]
+            assert_close(float(r_fx["baseline_value"]), fx_all["ratio_r08"], f"{mod} {sep} base all fixed", rtol=1e-4)
+            assert_close(float(r_fr["baseline_value"]), fr_all["a1000"], f"{mod} {sep} base all free", rtol=1e-4)
+            if mod == "missed_landmark_scenario_B_full_2007_2019_with_Comesana2019_cross_pair":
+                assert_close(float(r_fx["delta_pct"]), 0.0, f"{sep} Scenario B 2026 all-material fixed shift", atol=1e-6)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify 2008 and 2026 gas-separation upper bounds.")
     parser.add_argument("--plot", action="store_true", help="Save a three-panel log-log check figure.")
     args = parser.parse_args()
 
+    df_obs = pd.read_csv(DATA_DIR / "anonymized_eligible_observations_12161.csv")
+    df_pairs = pd.read_csv(DATA_DIR / "anonymized_paired_pure_vs_mixed_478.csv")
     df_2026 = pd.read_csv(DATA_DIR / "frontier_2026_49pts.csv")
     df_2008 = pd.read_csv(DATA_DIR / "frontier_2008_polymer_46pts.csv")
     df_ms = pd.read_csv(DATA_DIR / "milestone_bounds_summary.csv")
@@ -166,11 +497,13 @@ def main() -> int:
     df_excl = pd.read_csv(DATA_DIR / "exclusion_summary.csv")
     df_paired = pd.read_csv(DATA_DIR / "paired_pure_vs_mixed_summary.csv")
     df_unc = pd.read_csv(DATA_DIR / "uncertainty_and_sensitivity_summary.csv")
+    df_bts = pd.read_csv(DATA_DIR / "blind_test_and_sensitivity_summary.csv")
 
     tot_extracted = int(df_excl["count"].sum())
     tot_retained = int(df_excl.loc[df_excl["status"] == "retained", "count"].sum())
-    print(f"Curation ledger: {tot_extracted:,} extracted -> {tot_retained:,} final eligible observations")
+    assert len(df_obs) == 12_161 and df_obs["pub_cluster_id"].nunique() == 1_188
     assert tot_extracted == 32_856 and tot_retained == 12_161
+    print(f"Curation ledger: {tot_extracted:,} extracted -> {len(df_obs):,} anonymized eligible observations ({df_obs['pub_cluster_id'].nunique():,} clusters)")
 
     print("\n--- 1. Historical <=2008 Pure-Gas Polymer Validation Frontiers ---")
     for sep in SEPARATIONS:
@@ -188,24 +521,16 @@ def main() -> int:
             f"alpha(1000)={fit['a1000']:.2f} ({fit['rel_dev_r08_pct']:+.1f}% vs. Robeson 2008)"
         )
 
-    print("\n--- 2. 2026 All-Material Upper Bounds & DOI-Cluster Bootstrap 95% CIs ---")
+    print("\n--- 2. 2026 All-Material Upper Bounds & Full Milestone Verification (58 rows) ---")
+    verify_milestones_from_obs(df_obs, df_ms)
     for sep in SEPARATIONS:
         sub = df_2026[df_2026["separation"] == sep]
         assert is_pareto_frontier(sub), f"2026 frontier for {sep} is not Pareto-optimal"
+        obs_fr = compute_pareto_df(df_obs[df_obs["separation"] == sep])
+        assert len(obs_fr) == len(sub), f"{sep} anonymized frontier pts {len(obs_fr)} != {len(sub)}"
+        assert int(df_obs.loc[df_obs["separation"] == sep, "is_2026_frontier"].sum()) == len(sub)
         fx = fit_fixed_slope(sub, sep)
         fr = fit_free_slope(sub, sep)
-
-        ref_fx = df_ms[
-            (df_ms["separation"] == sep) & (df_ms["fit_type"] == "fixed_slope") & (df_ms["cutoff"] == "<=2026")
-        ].iloc[0]
-        ref_fr = df_ms[
-            (df_ms["separation"] == sep) & (df_ms["fit_type"] == "free_slope") & (df_ms["cutoff"] == "<=2026")
-        ].iloc[0]
-        assert_close(fx["beta"], float(ref_fx["beta"]), f"{sep} 2026 fixed beta")
-        assert_close(fx["ratio_r08"], float(ref_fx["ratio_to_r08"]), f"{sep} 2026 fixed ratio")
-        assert_close(fr["n"], float(ref_fr["slope_n"]), f"{sep} 2026 free slope n")
-        assert_close(fr["a1000"], float(ref_fr["alpha_at_1000"]), f"{sep} 2026 free alpha(1000)")
-
         ci_row = df_unc[
             (df_unc["separation"] == sep) & (df_unc["metric"] == "fixed_strict_max_q1.00_ratio_R08")
         ].iloc[0]
@@ -215,7 +540,8 @@ def main() -> int:
             f"free n={fr['n']:.4f}, alpha(1000)={fr['a1000']:.2f} | anchor={fx['anchor_specimen']}"
         )
 
-    print("\n--- 3. Same-Scope 2026 Pure-Gas Homogeneous Polymer Benchmarks ---")
+    print("\n--- 3. Same-Scope 2026 Pure-Gas Polymer Sub-Cohort Benchmarks ---")
+    verify_polymer_benchmarks_from_obs(df_obs, df_poly)
     for sep in SEPARATIONS:
         p_all = df_poly[
             (df_poly["separation"] == sep)
@@ -227,19 +553,37 @@ def main() -> int:
             f"({p_all['ratio_to_post2008_polymer']:.2f}x vs. {post_lbl}) | anchor={p_all['anchor_specimen']}"
         )
 
-    print("\n--- 4. Direct Paired Same-Membrane Pure-Gas vs. Mixed-Gas Summary ---")
+    print("\n--- 4. DOI-Cluster Bootstrap (B=2000), Era Bootstrap, LOPO & Multimodal Ablation ---")
+    verify_uncertainty_and_sensitivity_from_obs(df_obs, df_unc)
+    for sep in SEPARATIONS:
+        lopo = df_unc[(df_unc["separation"] == sep) & (df_unc["analysis_group"] == "leave_one_publication_out")].iloc[0]
+        n_nofig = int(((df_obs["separation"] == sep) & (df_obs["is_figure_derived"] == 0)).sum())
+        print(f"  {sep:7s} | bootstrap & era CIs verified | LOPO drop={lopo['point_estimate']:.2f}% | table+text obs={n_nofig:,}")
+
+    print("\n--- 5. Paired Pure-Gas vs. Mixed-Gas Wilcoxon Verification (478 pairs, 198 clusters) ---")
+    verify_paired_wilcoxon_from_obs(df_pairs, df_paired)
     all_paired = df_paired[df_paired["scope"] == "All paired membranes"]
     for _, row in all_paired.iterrows():
         print(
-            f"  {row['separation']:7s} | {int(row['n_pairs']):3d} pairs ({int(row['n_dois']):3d} DOIs) | "
+            f"  {row['separation']:7s} | {int(row['n_pairs']):3d} pairs ({int(row['n_dois']):3d} clusters) | "
             f"median P_m/P_p={row['p_ratio_median']:.3f}, alpha_m/alpha_p={row['alpha_ratio_median']:.3f}, "
             f"beta_m/beta_p={row['beta_ratio_median']:.3f} (p={row['beta_ratio_wilcoxon_p']:.2e})"
         )
 
+    print("\n--- 6. Blind-Test, 67-Query Quota & 2007-2019 Missed-Landmark Sensitivity ---")
+    verify_blind_test_and_sensitivity(df_bts, df_obs, df_ms, df_poly)
+    bt_pool = df_bts[(df_bts["analysis_module"] == "blind_test_summary") & (df_bts["scope_or_separation"] == "Pooled")]
+    macc_val = float(bt_pool.loc[bt_pool["metric_or_cohort"] == "matched_accuracy", "adjusted_or_measured_value"].iloc[0])
+    prec_val = float(bt_pool.loc[bt_pool["metric_or_cohort"] == "matched_precision_non_missing", "adjusted_or_measured_value"].iloc[0])
+    q_sat = float(df_bts[(df_bts["analysis_module"] == "quota_saturation_67_queries") & (df_bts["scope_or_separation"] == "Pooled")].iloc[0]["adjusted_or_measured_value"])
+    print(f"  Zero-contact blind test (15 papers, 105 matched records, 1,166 compared fields): matched_acc={macc_val:.4f}, non_missing_prec={prec_val:.4f}")
+    print(f"  67-query Crossref audit (201 16-yr calls): saturation_rate={q_sat:.4f}")
+    print("  2007-2019 missed-landmark injection (+133 obs across 2026 & historical milestones): baseline & delta_pct parity verified (0.00% shift on 2026 cross-material fixed bounds)")
+
     if args.plot:
         make_verification_plot(df_2008, df_2026, REPO_ROOT / "figures_check" / "upper_bounds_verification.png")
 
-    print("\nAll frontier and benchmark cross-checks passed.")
+    print("\nAll observation-level, bootstrap, sensitivity, paired, blind-test, and frontier cross-checks passed.")
     return 0
 
 
