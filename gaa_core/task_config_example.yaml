@@ -1,0 +1,85 @@
+# Illustrative task configuration matching Sections 2.1, 2.2, 2.4, and S2.
+# Shows how target fields, unit standards, aliases, and tolerances are specified.
+
+task:
+  name: membrane_gas_separation_co2_ch4
+  target_gas_pair: CO2/CH4
+  fast_gas: CO2
+  slow_gas: CH4
+  corpus_freeze_date: "2026-10"
+
+literature_acquisition:
+  sources: [OpenAlex, Crossref, Semantic Scholar]
+  slice_years: 16
+  work_types: [research_article]
+  per_query_quotas:
+    CO2/CH4: 120
+    CO2/N2: 120
+    O2/N2: 200
+  post_2010_journal_if_floor:
+    CO2/CH4: 3.8
+    CO2/N2: 3.8
+    O2/N2: 3.0
+  llm_relevance_threshold: 3
+
+unit_standards:
+  permeability: Barrer        # 1 Barrer = 3.3464e-16 mol m-1 s-1 Pa-1
+  permeance_conversion: "Barrer = GPU * selective_layer_thickness_um"
+  pressure: bar
+  temperature: C
+  thickness: um
+
+cross_modality_priority:
+  - table
+  - text
+  - derived_two_of_three      # pure-gas ideal selectivity only: alpha = P_fast / P_slow
+  - figure
+
+evaluation_tolerances:
+  performance_rel: 0.05       # Eq. (1): |v_ext - v_ref| <= max(eps_abs, eps_rel * |v_ref|)
+  temperature_abs_C: 1.0
+  pressure_rel: 0.05
+  thickness_rel: 0.05
+
+fields:
+  - name: sample_name
+    type: string
+    aliases: [membrane, sample, membrane_id, specimen]
+  - name: material_class
+    type: enum
+    aliases: [material_family, polymer_class, membrane_type]
+  - name: membrane_form
+    type: enum
+    aliases: [morphology, configuration, structure]
+  - name: preparation_method
+    type: string
+    aliases: [fabrication, synthesis, post_treatment]
+  - name: selective_layer_thickness_um
+    type: float
+    unit: um
+    aliases: [thickness, skin_layer_thickness, active_layer_thickness, h]
+  - name: gas_test_type
+    type: enum
+    aliases: [feed_type, test_protocol, single_or_mixed]
+  - name: selectivity_type
+    type: enum
+    aliases: [separation_factor_type, alpha_definition]
+  - name: temperature_c
+    type: float
+    unit: C
+    aliases: [T, test_temperature, operating_temperature]
+  - name: pressure_bar
+    type: float
+    unit: bar
+    aliases: [feed_pressure, delta_p, upstream_pressure]
+  - name: p_fast_barrer
+    type: float
+    unit: Barrer
+    aliases: [P_CO2, P_O2, permeability_fast]
+  - name: p_slow_barrer
+    type: float
+    unit: Barrer
+    aliases: [P_CH4, P_N2, permeability_slow]
+  - name: alpha
+    type: float
+    aliases: [selectivity, ideal_selectivity, separation_factor]

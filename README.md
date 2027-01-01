@@ -1,6 +1,6 @@
 # GAA-Gas-Separation-Upper-Bounds
 
-Anonymized observation-level tables, processed upper-bound benchmarks, and statistical reproduction code accompanying:
+Core deterministic GAA modules, anonymized observation-level tables, processed upper-bound benchmarks, and statistical reproduction code accompanying:
 
 **An autonomous multimodal agent for reconstructing the evolving upper bounds of membrane gas separation**  
 Zihang Zhao, Xinchen Xiang, Huaxiang Li, Shengfu Chen, Lin Zhang\*, Weihong Xing\*
@@ -10,6 +10,16 @@ Live web interface for interactive testing: <https://gaa.zjumembrane.cn>
 ## Repository contents
 
 ```text
+gaa_core/
+  __init__.py                                 # Package exports for deterministic GAA rules and scoring
+  schemas.py                                  # Canonical 12-field MembraneRecord schema, enums, and provenance keys
+  task_config_example.yaml                    # Illustrative task configuration (fields, aliases, units, tolerances)
+  unit_conversion_and_priority.py             # Unit conversions (GPU/SI -> Barrer, pressure -> bar, T -> C), 3-tier priority gate, pure-gas triad check
+  eligibility_filter.py                       # Deterministic Section 2.3 / Section S3 screening criteria and uniform flux limits
+  axis_calibration_reference.py               # Pure-NumPy affine linear/logarithmic pixel-to-physical axis calibration
+  evaluation_metrics.py                       # Eq. (1)-(2) field scoring, complete-pair P/R/F1, signed error stats, and 15-paper blind-test CSV verifier
+  pipeline_overview.md                        # Five-stage I/O architecture specification matching Table S4
+
 data/
   anonymized_eligible_observations_12161.csv  # Anonymized minimal reproduction table (12,161 eligible obs; 1,188 clusters)
   anonymized_paired_pure_vs_mixed_478.csv     # Anonymized paired pure-gas vs. mixed-gas records (478 membranes; 198 clusters)
@@ -24,6 +34,7 @@ data/
   blind_test_and_sensitivity_summary.csv      # 15-paper blind-test metrics, 67-query quota saturation, audit-flagged 16-row check, and 2007-2019 landmark sensitivity
 
 scripts/
+  verify_gaa_core.py                          # Unit tests for all gaa_core/ modules and blind_test_15papers_item_audit.csv verification
   analyze_upper_bounds.py                     # Recomputes milestones, polymer sub-cohorts, bootstraps, LOPO, ablation, Wilcoxon (membrane & DOI-clustered), and item-level blind-test checks
 ```
 
@@ -35,7 +46,13 @@ Install the Python dependencies (Python 3.9+):
 pip install -r requirements.txt
 ```
 
-Run the full verification and statistical reproduction script from the repository root:
+Verify the deterministic `gaa_core/` rules, axis calibration, and 15-paper blind-test audit metrics:
+
+```bash
+python scripts/verify_gaa_core.py
+```
+
+Run the full upper-bound and statistical reproduction script from the repository root:
 
 ```bash
 python scripts/analyze_upper_bounds.py
@@ -49,9 +66,9 @@ python scripts/analyze_upper_bounds.py --plot
 
 ## Data and code availability
 
-This companion repository provides the anonymized minimal observation-level and paired statistical reproduction tables, verified Pareto-frontier coordinates, benchmark summaries, and the self-contained analysis script (`scripts/analyze_upper_bounds.py`) supporting independent verification of all reported upper-bound correlations, uncertainty intervals, leave-one-publication-out and multimodal ablations, pure-gas polymer benchmarks, paired pure-versus-mixed comparisons, zero-contact blind-test metrics, query-saturation audits, and landmark sensitivity analyses.
+This companion repository provides the core deterministic GAA modules (`gaa_core/`), the anonymized minimal observation-level and paired statistical reproduction tables, verified Pareto-frontier and blind-test audit tables, benchmark summaries, and the self-contained verification and analysis scripts (`scripts/verify_gaa_core.py` and `scripts/analyze_upper_bounds.py`) supporting independent checking of all reported rules, upper-bound correlations, uncertainty intervals, leave-one-publication-out and multimodal ablations, pure-gas polymer benchmarks, paired pure-versus-mixed comparisons, blind-test metrics, query-saturation audits, and landmark sensitivity analyses.
 
-An operational web interface of GAA is publicly available for interactive testing at <https://gaa.zjumembrane.cn>, and the full curated raw database is available from the corresponding author upon reasonable request.
+An operational web interface of GAA is publicly available for interactive testing at <https://gaa.zjumembrane.cn>, and the full curated database is available from the corresponding author upon reasonable request.
 
 ## License
 
