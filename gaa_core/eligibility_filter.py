@@ -51,7 +51,9 @@ def check_eligibility(record: MembraneRecord, is_frontier_candidate: bool = Fals
       (v)   Mixed-gas records and frontier candidates must have faster-gas partial pressure >= 0.1 bar.
       (vi)  Mixed-gas feeds must be equimolar or CO2-lean (<= 50% CO2); CO2-enriched sweeps (>50% CO2)
             are excluded from primary fitting and analyzed as sensitivity cases.
-      Uniform measurable-flux caps: alpha <= 500; P_CO2 <= 100,000; P_O2 <= 50,000; P_N2 <= 20,000 Barrer.
+      Uniform measurable-flux caps: alpha <= 500; P_CO2 <= 100,000; P_O2 <= 50,000;
+            directly reported P_N2 <= 20,000 Barrer (back-derived P_fast / alpha values when
+            P_slow is unprinted in the primary source do not trigger the slow-gas cap).
     """
     reasons: List[str] = []
 
@@ -109,7 +111,11 @@ def check_eligibility(record: MembraneRecord, is_frontier_candidate: bool = Fals
     if record.p_fast_barrer is not None and "p_fast_max" in caps:
         if record.p_fast_barrer > caps["p_fast_max"]:
             reasons.append("exceeds_p_fast_cap")
-    if record.p_slow_barrer is not None and "p_slow_max" in caps:
+    p_slow_prov = record.provenance.get("p_slow_barrer")
+    p_slow_is_derived = record.p_slow_is_back_derived or (
+        p_slow_prov is not None and p_slow_prov.extraction_route == "derived"
+    )
+    if record.p_slow_barrer is not None and not p_slow_is_derived and "p_slow_max" in caps:
         if record.p_slow_barrer > caps["p_slow_max"]:
             reasons.append("exceeds_p_slow_cap")
 

@@ -113,6 +113,7 @@ class MembraneRecord:
     fast_gas_partial_pressure_bar: Optional[float] = None
     converted_from_permeance: bool = False
     thickness_is_apparent_or_support: bool = False
+    p_slow_is_back_derived: bool = False
     is_primary_experimental: bool = True
     is_facilitated_or_liquid: bool = False
     provenance: Dict[str, ProvenanceEntry] = field(default_factory=dict)

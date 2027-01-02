@@ -18,6 +18,7 @@ from gaa_core import (
     MaterialClass,
     MembraneForm,
     MembraneRecord,
+    ProvenanceEntry,
     SelectivityType,
     check_eligibility,
     check_numeric_tolerance,
@@ -174,12 +175,40 @@ def test_eligibility_filter() -> None:
     )
     assert "co2_enriched_mixed_gas_sweep_gt_50pct" in check_eligibility(co2_rich).reasons
 
-    # 5. Uniform caps: alpha > 500, P_CO2 > 100,000, P_O2 > 50,000, P_N2 > 20,000
+    # 5. Uniform caps: alpha > 500, P_CO2 > 100,000, P_O2 > 50,000, directly reported P_N2 > 20,000
     ultra_a = MembraneRecord(sample_name="CMS-Ultra", gas_pair="CO2/CH4", year=2019, p_fast_barrer=22.0, alpha=1732.0)
     assert "exceeds_alpha_500_cap" in check_eligibility(ultra_a).reasons
     hi_o2 = MembraneRecord(sample_name="HiO2", gas_pair="O2/N2", year=2020, p_fast_barrer=60000.0, p_slow_barrer=25000.0, alpha=2.4)
     r_o2 = check_eligibility(hi_o2)
     assert "exceeds_p_fast_cap" in r_o2.reasons and "exceeds_p_slow_cap" in r_o2.reasons
+
+    # 6. Unprinted slow-gas permeability (e.g., PSEPA-Bu: P_O2 = 37,000, alpha = 1.33, P_N2 unprinted;
+    #    back-derived P_O2 / alpha = 27,820 Barrer) is NOT excluded by the directly reported P_N2 <= 20,000 cap
+    psepa_bu_unprinted = MembraneRecord(
+        sample_name="PSEPA-Bu",
+        material_class=MaterialClass.SUBSTITUTED_POLYACETYLENE,
+        membrane_form=MembraneForm.DENSE_FILM,
+        selective_layer_thickness_um=95.0,
+        gas_pair="O2/N2",
+        year=2024,
+        p_fast_barrer=37000.0,
+        p_slow_barrer=None,
+        alpha=1.33,
+    )
+    assert check_eligibility(psepa_bu_unprinted).eligible
+    psepa_bu_derived = MembraneRecord(
+        sample_name="PSEPA-Bu",
+        material_class=MaterialClass.SUBSTITUTED_POLYACETYLENE,
+        membrane_form=MembraneForm.DENSE_FILM,
+        selective_layer_thickness_um=95.0,
+        gas_pair="O2/N2",
+        year=2024,
+        p_fast_barrer=37000.0,
+        p_slow_barrer=37000.0 / 1.33,
+        alpha=1.33,
+        provenance={"p_slow_barrer": ProvenanceEntry(extraction_route="derived", source_location="Table 3 p.10")},
+    )
+    assert check_eligibility(psepa_bu_derived).eligible
 
 
 def test_axis_calibration() -> None:
@@ -235,12 +264,25 @@ def test_evaluation_metrics_and_blind_audit() -> None:
     )
 
 
+def test_frontier_provenance_completeness() -> None:
+    import csv
+    fr_csv = REPO_ROOT / "data" / "frontier_2026_48pts.csv"
+    with fr_csv.open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    assert len(rows) == 48, f"Expected 48 frontier coordinates, found {len(rows)}"
+    for r in rows:
+        for col in ("extraction_modality", "source_location_p", "source_location_alpha", "doi"):
+            val = (r.get(col) or "").strip()
+            assert val and val.lower() != "nan", f"Missing/nan provenance in {r['separation']} {r['rank']} {col}: {val!r}"
+
+
 def main() -> None:
     test_schemas_and_yaml()
     test_unit_conversions_and_priority()
     test_eligibility_filter()
     test_axis_calibration()
     test_evaluation_metrics_and_blind_audit()
+    test_frontier_provenance_completeness()
     print("ALL gaa_core VERIFICATION CHECKS PASSED.")
 
 
