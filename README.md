@@ -21,13 +21,13 @@ gaa_core/
   pipeline_overview.md                        # Five-stage I/O architecture specification matching Table S4
 
 data/
-  anonymized_eligible_observations_12161.csv  # Anonymized minimal reproduction table (12,161 eligible obs; 1,188 clusters)
+  anonymized_eligible_observations_12160.csv  # Anonymized minimal reproduction table (12,160 eligible obs: 12,159 automated + 1 manual recovery; 1,187 clusters)
   anonymized_paired_pure_vs_mixed_478.csv     # Anonymized paired pure-gas vs. mixed-gas records (478 membranes; 198 clusters)
-  frontier_2026_49pts.csv                     # Verified 2026 Pareto frontier coordinates (20 CO2/CH4, 14 CO2/N2, 15 O2/N2)
+  frontier_2026_48pts.csv                     # Verified 2026 Pareto frontier coordinates (19 CO2/CH4, 14 CO2/N2, 15 O2/N2; 29 retained + 18 automated backfill + 1 manual recovery)
   frontier_2008_polymer_46pts.csv             # Cleaned <=2008 pure-gas polymer validation frontier points (11, 9, 26)
   milestone_bounds_summary.csv                # Cumulative fixed-slope and free-slope milestone bounds through 2026
   pure_gas_polymer_benchmarks_2026.csv        # Same-scope pure-gas homogeneous polymer benchmarks vs. 2008/2015/2019
-  exclusion_summary.csv                       # Record-level curation and exclusion ledger (32,856 extracted -> 12,161 eligible)
+  exclusion_summary.csv                       # Record-level curation and exclusion ledger (32,856 automated + 1 manual = 32,857 total -> 12,160 eligible)
   paired_pure_vs_mixed_summary.csv            # Paired same-membrane pure-gas vs. mixed-gas statistics (478 membranes, 198 DOIs; membrane-level & DOI-clustered Wilcoxon)
   uncertainty_and_sensitivity_summary.csv     # Quantile bounds, DOI-cluster bootstrap CIs, error propagation, and scope sensitivity
   blind_test_15papers_item_audit.csv          # Item-by-item primary-PDF audit ledger for the 15 unseen blind-test papers (104 matched, 33 omitted, 32 extra DB rows)

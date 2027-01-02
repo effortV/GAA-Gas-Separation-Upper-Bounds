@@ -3,7 +3,7 @@
 
 Reads the anonymized observation-level and paired tables plus summary benchmarks in ../data/ to:
 1. Verify Pareto non-dominance of the <=2008 polymer validation and 2026 frontiers.
-2. Recompute all 58 cumulative fixed-slope and free-slope milestone bounds from anonymized_eligible_observations_12161.csv.
+2. Recompute all 58 cumulative fixed-slope and free-slope milestone bounds from anonymized_eligible_observations_12160.csv.
 3. Recompute all 2026 pure-gas homogeneous polymer sub-cohorts (all, ambient 15-45 C, neat, incl. TR) and <=2008 baselines.
 4. Recompute B=2,000 DOI-cluster bootstrap CIs (seed=2026), full-corpus & Pareto quantile bounds,
    sample-size-equalized era bootstrap (seed=2127), leave-one-publication-out (LOPO) sensitivity,
@@ -144,7 +144,7 @@ def assert_close(actual: float, expected: float, label: str, rtol: float = 1e-4,
 
 
 def verify_milestones_from_obs(df_obs: pd.DataFrame, df_ms: pd.DataFrame) -> None:
-    """Recompute all 58 fixed- and free-slope milestone rows from anonymized_eligible_observations_12161.csv."""
+    """Recompute all 58 fixed- and free-slope milestone rows from anonymized_eligible_observations_12160.csv."""
     for _, row in df_ms.iterrows():
         sep = row["separation"]
         cutoff = int(str(row["cutoff"]).replace("<=", ""))
@@ -168,7 +168,7 @@ def verify_milestones_from_obs(df_obs: pd.DataFrame, df_ms: pd.DataFrame) -> Non
 
 
 def verify_polymer_benchmarks_from_obs(df_obs: pd.DataFrame, df_poly: pd.DataFrame) -> None:
-    """Recompute <=2008 and 2026 pure-gas polymer sub-cohorts from anonymized_eligible_observations_12161.csv."""
+    """Recompute <=2008 and 2026 pure-gas polymer sub-cohorts from anonymized_eligible_observations_12160.csv."""
     expected_2008_step_d = {"CO2/CH4": 463, "CO2/N2": 240, "O2/N2": 511}
     for sep in SEPARATIONS:
         sub = df_obs[df_obs["separation"] == sep]
@@ -217,7 +217,7 @@ def verify_uncertainty_and_sensitivity_from_obs(df_obs: pd.DataFrame, df_unc: pd
         ("era_2011-2018_max_ratio_R08", lambda y: 2011 <= y <= 2018),
         ("era_2019-2026_max_ratio_R08", lambda y: 2019 <= y <= 2026),
     ]
-    expected_nofig = {"CO2/CH4": (2981, -0.93879555), "CO2/N2": (1811, -8.52558891), "O2/N2": (1792, 2.23154012)}
+    expected_nofig = {"CO2/CH4": (2981, -1.77718911), "CO2/N2": (1811, -8.52558891), "O2/N2": (1793, -0.79215046)}
 
     for sep in SEPARATIONS:
         sub = df_obs[df_obs["separation"] == sep]
@@ -529,9 +529,9 @@ def main() -> int:
     parser.add_argument("--plot", action="store_true", help="Save a three-panel log-log check figure.")
     args = parser.parse_args()
 
-    df_obs = pd.read_csv(DATA_DIR / "anonymized_eligible_observations_12161.csv")
+    df_obs = pd.read_csv(DATA_DIR / "anonymized_eligible_observations_12160.csv")
     df_pairs = pd.read_csv(DATA_DIR / "anonymized_paired_pure_vs_mixed_478.csv")
-    df_2026 = pd.read_csv(DATA_DIR / "frontier_2026_49pts.csv")
+    df_2026 = pd.read_csv(DATA_DIR / "frontier_2026_48pts.csv")
     df_2008 = pd.read_csv(DATA_DIR / "frontier_2008_polymer_46pts.csv")
     df_ms = pd.read_csv(DATA_DIR / "milestone_bounds_summary.csv")
     df_poly = pd.read_csv(DATA_DIR / "pure_gas_polymer_benchmarks_2026.csv")
@@ -543,8 +543,8 @@ def main() -> int:
 
     tot_extracted = int(df_excl["count"].sum())
     tot_retained = int(df_excl.loc[df_excl["status"] == "retained", "count"].sum())
-    assert len(df_obs) == 12_161 and df_obs["pub_cluster_id"].nunique() == 1_188
-    assert tot_extracted == 32_856 and tot_retained == 12_161
+    assert len(df_obs) == 12_160 and df_obs["pub_cluster_id"].nunique() == 1_187
+    assert tot_extracted == 32_857 and tot_retained == 12_160
     print(f"Curation ledger: {tot_extracted:,} extracted -> {len(df_obs):,} anonymized eligible observations ({df_obs['pub_cluster_id'].nunique():,} clusters)")
 
     print("\n--- 1. Historical <=2008 Pure-Gas Polymer Validation Frontiers ---")
