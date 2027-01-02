@@ -10318,12 +10318,12 @@ OBS_10316,O2/N2,CL_1158,2005,Other glassy polymer,pure gas,ideal selectivity,1.4
 OBS_10317,O2/N2,CL_1118,2017,Polyimide,pure gas,ideal selectivity,13.6,6.0,0,0,0,1,1,1,0,0,0
 OBS_10318,O2/N2,CL_1118,2017,Polyimide,pure gas,ideal selectivity,11.6,6.4,0,0,0,1,1,1,0,0,0
 OBS_10319,O2/N2,CL_1118,2017,Polyimide,pure gas,ideal selectivity,75.7,4.6,0,0,0,1,1,1,0,0,0
-OBS_10320,O2/N2,CL_1154,2012,PIM,pure gas,ideal selectivity,2150.0,4.1,0,0,0,1,1,1,0,0,0
-OBS_10321,O2/N2,CL_1154,2012,PIM,pure gas,ideal selectivity,1630.0,4.3,0,0,0,1,1,1,0,0,0
-OBS_10322,O2/N2,CL_1154,2012,PIM,pure gas,ideal selectivity,1590.0,4.3,0,0,0,1,1,1,0,0,0
-OBS_10323,O2/N2,CL_1154,2012,PIM,mixed gas,mixed-gas separation factor,971.0,5.5,0,0,0,0,0,1,0,0,0
-OBS_10324,O2/N2,CL_1154,2012,PIM,pure gas,ideal selectivity,720.0,3.1,0,0,0,1,1,1,0,0,0
-OBS_10325,O2/N2,CL_1154,2012,PIM,pure gas,ideal selectivity,657.0,3.1,0,0,0,1,1,1,0,0,0
+OBS_10320,O2/N2,CL_1154,2013,PIM,pure gas,ideal selectivity,2150.0,4.1,0,0,0,1,1,1,0,0,0
+OBS_10321,O2/N2,CL_1154,2013,PIM,pure gas,ideal selectivity,1630.0,4.3,0,0,0,1,1,1,0,0,0
+OBS_10322,O2/N2,CL_1154,2013,PIM,pure gas,ideal selectivity,1590.0,4.3,0,0,0,1,1,1,0,0,0
+OBS_10323,O2/N2,CL_1154,2013,PIM,mixed gas,mixed-gas separation factor,971.0,5.5,0,0,0,0,0,1,0,0,0
+OBS_10324,O2/N2,CL_1154,2013,PIM,pure gas,ideal selectivity,720.0,3.1,0,0,0,1,1,1,0,0,0
+OBS_10325,O2/N2,CL_1154,2013,PIM,pure gas,ideal selectivity,657.0,3.1,0,0,0,1,1,1,0,0,0
 OBS_10326,O2/N2,CL_1068,2014,Perfluoropolymer,pure gas,ideal selectivity,1500.0,2.2,1,0,0,1,1,1,0,0,0
 OBS_10327,O2/N2,CL_1068,2014,Perfluoropolymer,pure gas,ideal selectivity,1500.0,2.2,1,0,0,1,1,1,0,0,0
 OBS_10328,O2/N2,CL_1068,2014,Perfluoropolymer,pure gas,ideal selectivity,1200.0,1.935483870967742,1,0,0,1,1,1,0,0,0
